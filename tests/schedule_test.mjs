@@ -132,6 +132,31 @@ ok(txt.split("\n").filter((l) => /^Week \d+/.test(l)).length === fp.n && /full-l
   ok(/^BEGIN:VCALENDAR/.test(globalThis.__blob) && /SUMMARY:MCAT week 1: /.test(globalThis.__blob) && !/[^\\];[^\r\n]*\r\n/.test(globalThis.__blob.replace(/^(BEGIN|VERSION|PRODID|CALSCALE|UID|DTSTAMP|DTSTART|DTEND|END)[^\r\n]*\r\n/gm, "")), ".ics file has no unescaped semicolons in text lines");
 }
 
+// ---- .csv export: header, one row per week plus test day, ISO dates, quoted text, 9 fields per row
+{
+  const R = run("2026-10-21T12:00:00");
+  R.$("f-start").value = "2026-11-02"; R.$("f-test").value = "2027-04-10"; R.$("f-hours").value = "20"; R.$("f-fl").value = "4";
+  R.$("sf").listeners.submit[0]({ preventDefault() {} });
+  R.$("csv").listeners.click[0]();
+  const text = globalThis.__blob;
+  const parseCsv = (t) => { const rows = []; let row = [], f = "", q = false;
+    for (let i = 0; i < t.length; i++) { const ch = t[i];
+      if (q) { if (ch === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (ch === '"') q = false; else f += ch; }
+      else if (ch === '"') q = true; else if (ch === ",") { row.push(f); f = ""; } else if (ch === "\r" && t[i + 1] === "\n") { row.push(f); rows.push(row); row = []; f = ""; i++; } else f += ch; }
+    return rows; };
+  ok(text.startsWith("\ufeff") && text.endsWith("\r\n"), ".csv has a UTF-8 BOM and CRLF line ends");
+  const rows = parseCsv(text.slice(1));
+  const q = R.window.__sched.plan({ start: "2026-11-02", test: "2027-04-10", hours: 20, fl: 4, weak: { ...weak0 } });
+  ok(rows[0].join("|") === "Week|Start|End|Phase|Topics|Content or review hours|Practice hours|CARS hours|Full-length exam", ".csv header");
+  ok(rows.length === q.n + 2 && rows.every((r) => r.length === 9), ".csv has one 9-field row per week plus test day (" + rows.length + " rows)");
+  const body = rows.slice(1, -1);
+  ok(body.every((r, i) => r[0] === String(i + 1) && /^\d{4}-\d\d-\d\d$/.test(r[1]) && /^\d{4}-\d\d-\d\d$/.test(r[2]) && r[1] <= r[2]), ".csv weeks numbered with ISO start and end dates");
+  ok(body.every((r) => r[3]) && body[0][3] === "Content review" && body.at(-1)[3] === "Final stretch", ".csv phases labelled");
+  ok(body.filter((r) => /^Exam \d+ of \d+/.test(r[8])).length === q.flPlaced, ".csv lists every placed full-length");
+  ok(rows.at(-1)[0] === "Test day" && rows.at(-1)[1] === "2027-04-10", ".csv ends with test day");
+  ok(body.some((r) => r[4].includes(";")) && body.every((r) => !Number.isNaN(Number(r[5])) && !Number.isNaN(Number(r[6])) && !Number.isNaN(Number(r[7]))), ".csv topics joined and hours numeric");
+}
+
 // ---- rendered plan: free links resolve, one pack mention, source line, opt-in nudge
 $("f-start").value = "2026-11-02"; $("f-test").value = "2027-04-10"; $("f-hours").value = "20"; $("f-fl").value = "4";
 for (const k of Object.keys(weak0)) $("w-" + k).checked = k === "bio_biochem";
@@ -148,7 +173,7 @@ ok(out.includes(data.dates_source) && out.includes('href="#waitlist"'), "source 
 ok(!/[\u2013\u2014]/.test(out) && !/[\u2013\u2014]/.test(page), "no em or en dashes");
 
 // ---- page: print view and opt-in present
-ok(/id="print"/.test(out) && /id="ics"/.test(out), "print and calendar buttons");
+ok(/id="print"/.test(out) && /id="ics"/.test(out) && /id="csv"/.test(out), "print, calendar and spreadsheet buttons");
 const css = readFileSync(new URL("assets/tools.css", root), "utf8");
 ok(/@media print\{[\s\S]*\.tool:has\(#sched-data\)>:not\(\.panel\):not\(h1\)\{display:none!important\}/.test(css), "print view shows only the plan");
 ok(page.includes('data-waitlist') && page.includes("Double opt-in, unsubscribe in one click."), "opt-in box with consent text on the page");
