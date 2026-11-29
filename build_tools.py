@@ -196,7 +196,7 @@ def build(emit, site, products, notes_meta, notes_by_aamc=None, practice_by_aamc
 <p><button class="tbtn primary" type="submit">Build my plan</button></p></form>
 <div id="result" aria-live="polite"></div>"""
     page("mcat-study-schedule", "MCAT Study Schedule Template and Generator",
-         "Choose your 2027 test date, your weekly hours and your weak sections. Get a week-by-week plan by AAMC content category, with a calendar file and a printable view.",
+         "Choose your 2027 test date, your weekly hours and your weak sections. Get a week-by-week plan by AAMC content category, with a calendar file, a spreadsheet (.csv) you can import into Notion or Google Sheets, and a printable view.",
          form, '<script src="{{root}}assets/js/tools/schedule.js" defer></script>',
          """<h2>How the plan is built</h2>
 <p>The plan counts the weeks between your start date and your test date, then divides them into three stretches. Early weeks are <strong>content review</strong>. Middle weeks shift toward <strong>practice and targeted review</strong>. The last week is a <strong>final stretch</strong> with no new content in the last two days. CARS gets a steady slice of every week because it rewards daily repetition more than cramming.</p>

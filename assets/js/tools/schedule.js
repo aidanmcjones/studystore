@@ -110,8 +110,8 @@
     if (p.n < 4) h += '<p class="warn">That is a short runway. The plan below compresses to the highest-value work; consider a later test date if you are starting content review from scratch.</p>';
     else if (p.avgPerCat < 3 && p.contentBudget > 0) h += '<p class="warn">About ' + SS.fmt(p.avgPerCat, 1) + " hours of content review per topic area is thin for a first pass. More weekly hours or a later date would help; the plan weights larger and weaker areas first.</p>";
     if (p.flRequested && p.flPlaced < p.flRequested) h += '<p class="warn">Only ' + p.flPlaced + " of the " + p.flRequested + " full-length exams you asked for fit before your test date with at least a week between them" + (p.flPlaced ? "" : " (none fit)") + ". Pick a later date or fewer exams.</p>";
-    h += '<p class="noprint"><button class="tbtn primary" id="ics" type="button">Download calendar (.ics)</button> <button class="tbtn" id="copy" type="button">Copy as text</button> <button class="tbtn" id="print" type="button">Print or save as PDF</button></p>' +
-      '<p class="meta noprint">Print opens your browser print dialog, where you can choose "Save as PDF". Nothing leaves your device.</p></div>';
+    h += '<p class="noprint"><button class="tbtn primary" id="ics" type="button">Download calendar (.ics)</button> <button class="tbtn" id="csv" type="button">Download spreadsheet (.csv)</button> <button class="tbtn" id="copy" type="button">Copy as text</button> <button class="tbtn" id="print" type="button">Print or save as PDF</button></p>' +
+      '<p class="meta noprint">The .csv file opens in Excel or Google Sheets, and Notion can import it as a table. Print opens your browser print dialog, where you can choose "Save as PDF". Nothing leaves your device.</p></div>';
     h += '<div class="weeks">';
     p.weeks.forEach(function (w) {
       var ph = { content: "Content review", practice: "Practice and targeted review", final: "Final stretch" }[w.phase];
@@ -141,6 +141,7 @@
     h += '<p class="noprint"><a class="textlink" href="#waitlist">Get free MCAT notes, practice sets and new packs by email</a>: double opt-in, nothing sent until you confirm.</p>';
     o.innerHTML = h; o.scrollIntoView && o.scrollIntoView({ behavior: "smooth", block: "start" });
     $("ics").addEventListener("click", function () { download(p, inp); });
+    $("csv").addEventListener("click", function () { save(csv(p, inp), "text/csv;charset=utf-8", "mcat-study-plan.csv"); });
     $("print").addEventListener("click", function () { window.print(); });
     $("copy").addEventListener("click", function () {
       var t = planText(p, inp), b = $("copy");
@@ -174,9 +175,29 @@
         "SUMMARY:" + esc("MCAT week " + w.n + ": " + focus), "DESCRIPTION:" + esc(desc + "\nPlan from studystore.co/tools/mcat-study-schedule"), "END:VEVENT");
     });
     L.push("BEGIN:VEVENT", "UID:test-" + inp.test + "@studystore.co", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + dt(parse(inp.test)), "DTEND;VALUE=DATE:" + dt(parse(inp.test) + MS), "SUMMARY:MCAT test day", "END:VEVENT", "END:VCALENDAR");
-    var blob = new Blob([L.join("\r\n") + "\r\n"], { type: "text/calendar" }), a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "mcat-study-plan.ics"; document.body.appendChild(a); a.click();
+    save(L.join("\r\n") + "\r\n", "text/calendar", "mcat-study-plan.ics");
+  }
+
+  function save(text, type, name) {
+    var blob = new Blob([text], { type: type }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  // Spreadsheet export (RFC 4180): one row per week plus test day, ISO dates, every text cell quoted.
+  // A UTF-8 byte order mark lets Excel read it as UTF-8; Google Sheets and Notion's CSV import ignore it.
+  var PHASE = { content: "Content review", practice: "Practice and targeted review", final: "Final stretch" };
+  var CSV_HEAD = ["Week", "Start", "End", "Phase", "Topics", "Content or review hours", "Practice hours", "CARS hours", "Full-length exam"];
+  function cell(v) { return typeof v === "number" ? String(v) : '"' + String(v).replace(/"/g, '""') + '"'; }
+  function csv(p, inp) {
+    var rows = [CSV_HEAD];
+    p.weeks.forEach(function (w) {
+      var topics = w.phase === "content" ? w.cats.map(function (x) { return x.c.aamc + " " + x.c.title + " (" + SS.fmt(x.h, 1) + " h)"; })
+        : w.review.map(function (c) { return "Review " + c.aamc + " " + c.title; });
+      rows.push([w.n, iso(w.start), iso(w.end), PHASE[w.phase], topics.join("; "), w.content, w.practice, w.cars, w.fl ? "Exam " + w.fl + " of " + p.flPlaced + ", then a review day" : ""]);
+    });
+    rows.push(["Test day", inp.test, inp.test, "MCAT", "", "", "", "", ""]);
+    return "\ufeff" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n") + "\r\n";
   }
 
   function init() {
@@ -193,7 +214,7 @@
       if (!inp.test) { $("result").innerHTML = '<p class="warn" role="alert">Pick a test date.</p>'; return; }
       render(plan(inp), inp);
     });
-    window.__sched = { plan: plan, parse: parse, planText: planText, esc: esc };
+    window.__sched = { plan: plan, parse: parse, planText: planText, esc: esc, csv: csv };
   }
   init();
 })();
