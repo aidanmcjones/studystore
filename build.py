@@ -716,6 +716,28 @@ sm += ["</urlset>", ""]
 (ROOT / "sitemap.xml").write_text("\n".join(sm))
 # /cdn-cgi/ is Cloudflare's own path (email-obfuscation links 404 for crawlers); nothing there is a page.
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /cdn-cgi/\n\nSitemap: {site['base_url']}/sitemap.xml\n")
+# /llms.txt (llmstxt.org): a Markdown index of the free tools, practice, notes and packs for AI assistants. Hubs, tools and
+# products only. Everything comes from site.json and the page lists above (prices from the catalog), URLs in the sitemap form, no dates.
+def _llms():
+    u = lambda path: clean_url(site["base_url"] + "/" + path)
+    L = [f"# {site['site_name']}", "",
+         "> StudyStore sells original MCAT study packs: for each MCAT content category, an Anki deck, an illustrated study guide, "
+         "a printable cheat sheet and practice questions. The site also has free MCAT tools, study notes and practice questions, no signup.", ""]
+    L += ["## Free tools", ""] + [f"- [{t[1]}]({u(f'tools/{t[0]}.html')}): {t[3]}" for t in build_tools.TOOLS]
+    L += [f"- [All free tools]({u('tools/index.html')})", ""]
+    L += ["## Free practice", "", f"- [MCAT practice questions by topic]({u('practice/index.html')}): free, original MCAT-style questions with full explanations"]
+    live_codes = {x["meta"]["aamc"] for x in PRACTICE_LIVE}
+    L += [f"- [{code}: {c['title']}]({u('practice/' + c['slug'] + '/index.html')}): {c['blurb']}" for code, c in PRACTICE_CATS.items() if code in live_codes]
+    L += ["", "## Free notes", "", f"- [Free MCAT study notes]({u('notes/index.html')})", ""]
+    L += ["## Study packs", "", f"- [All MCAT packs and bundles]({u('products/index.html')})"]
+    L += [f"- [{b['title']}]({u('products/' + b['slug'] + '.html')}): {b['price']}, {b['pack_count']} packs" for b in site.get("bundles", []) if b["status"] == "available"]
+    L += [f"- [{p['title']}]({u('products/' + p['slug'] + '.html')}): MCAT {p['aamc']} pack, {p['price']}" for p in site["products"] if p["status"] == "available"]
+    L += ["", "## Policies", "",
+          f"- [Refund policy]({u('refund.html')}): 14-day, no-questions-asked refund on every digital pack",
+          f"- [Privacy policy]({u('privacy.html')})", f"- [Terms of sale]({u('terms.html')})",
+          f"- [Support]({u('support.html')})" + (f": {site['support_email']}" if site.get("support_email") else ""), ""]
+    return "\n".join(L)
+(ROOT / "llms.txt").write_text(_llms())
 # Directory pages (served as /d/ from d/index.html) for functions/_middleware.js, so it can send /d to /d/ and
 # /x/ to /x itself in one 301 instead of leaving a second 308 hop to the static host.
 _SKIP_DIRS = ("templates", "content", "functions", "db", "node_modules", "assets", "media", "tests", "tools/__pycache__")

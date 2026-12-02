@@ -1,0 +1,98 @@
+# StudyStore
+
+> StudyStore sells original MCAT study packs: for each MCAT content category, an Anki deck, an illustrated study guide, a printable cheat sheet and practice questions. The site also has free MCAT tools, study notes and practice questions, no signup.
+
+## Free tools
+
+- [Amino Acid Quiz](https://www.studystore.co/tools/amino-acid-quiz): Free MCAT amino acid quiz with the 20 standard residues: names and codes, structures, side-chain class, charge at a chosen pH and pI. No signup.
+- [pKa and Charge at pH Trainer](https://www.studystore.co/tools/pka-trainer): Free pKa quiz for the MCAT: quiz yourself on pKa values, protonation and peptide charge at any pH with Henderson-Hasselbalch, working shown. No signup.
+- [MCAT Study Schedule Generator](https://www.studystore.co/tools/mcat-study-schedule): A free MCAT study schedule template you fill in with your 2027 test date and weekly hours, plus weak sections and full-length count, for a week-by-week plan. Printable, runs in your browser.
+- [MCAT Score Calculator: Percentile and Target Score](https://www.studystore.co/tools/mcat-percentile): Free MCAT score calculator: total and section percentile ranks from the official AAMC table (May 2026 to April 2027) and the score for a target percentile.
+- [All free tools](https://www.studystore.co/tools/)
+
+## Free practice
+
+- [MCAT practice questions by topic](https://www.studystore.co/practice/): free, original MCAT-style questions with full explanations
+- [1A: Amino Acids, Proteins and Enzymes](https://www.studystore.co/practice/1a/): Amino acid chemistry, protein structure, enzyme kinetics and regulation.
+- [1B: DNA, Genetic Information and Gene Expression](https://www.studystore.co/practice/1b/): Replication, transcription, translation, gene regulation and lab techniques.
+- [1C: Heredity, Population Genetics and Evolution](https://www.studystore.co/practice/1c/): Mendelian crosses, probability, pedigrees, linkage mapping and evolution.
+- [1D: Metabolism and Bioenergetics](https://www.studystore.co/practice/1d/): Glycolysis, the citric acid cycle, oxidative phosphorylation, lipid and nitrogen metabolism.
+- [2A: Cells, Membranes and Tissues](https://www.studystore.co/practice/2a/): Membrane transport, osmosis, membrane potentials, organelles and the cytoskeleton.
+- [2B: Prokaryotes, Viruses and Microbial Genetics](https://www.studystore.co/practice/2b/): Bacterial structure and growth, gene transfer, and viral life cycles.
+- [2C: Cell Division, Development and Reproduction](https://www.studystore.co/practice/2c/): Fertilization, early development, germ layers, induction and stem cell potency.
+- [3A: Nervous and Endocrine Systems](https://www.studystore.co/practice/3a/): Action potentials, synapses, the senses, hormones and feedback axes.
+- [3B: Organ Systems](https://www.studystore.co/practice/3b/): Kidney, cardiovascular, respiratory and immune physiology.
+- [4A: Motion, Forces, Work and Energy](https://www.studystore.co/practice/4a/): Work, energy conservation, power and simple machines.
+- [4B: Fluids and Gas Behavior](https://www.studystore.co/practice/4b/): Hydrostatic pressure, buoyancy, continuity, Bernoulli and Poiseuille flow.
+- [4C: Electrostatics, Circuits, Magnetism and Electrochemistry](https://www.studystore.co/practice/4c/): Ohm's law, series and parallel resistors, Kirchhoff's rules and circuit power.
+- [4D: Waves, Sound, Light and Optics](https://www.studystore.co/practice/4d/): Mirrors, thin lenses, lens power, the eye and vision correction.
+- [4E: Atoms, Nuclear Chemistry and the Periodic Table](https://www.studystore.co/practice/4e/): Isotopes, radioactive decay, half-life, binding energy, fission and fusion.
+- [5A: Water, Solutions, Acids and Bases](https://www.studystore.co/practice/5a/): pH, weak acids, buffers, titrations and indicators.
+- [5B: Bonding, Molecular Structure and Stereochemistry](https://www.studystore.co/practice/5b/): Chirality, R and S configuration, enantiomers, diastereomers and optical activity.
+- [5C: Separations, Purification and Spectroscopy](https://www.studystore.co/practice/5c/): IR, NMR, mass spectrometry and UV-Vis spectroscopy.
+- [5D: Biologically Relevant Molecules and Organic Reactivity](https://www.studystore.co/practice/5d/): Carbohydrates, lipids, carbonyl chemistry, acid derivatives, peptides and nucleotides.
+- [5E: Chemical Thermodynamics and Kinetics](https://www.studystore.co/practice/5e/): Rate laws, reaction order, Arrhenius behavior, mechanisms and catalysts.
+- [6A: Sensation and Perception](https://www.studystore.co/practice/6a/): Thresholds, Weber's law, signal detection, sensory adaptation and perception.
+- [6B: Attention, Cognition, Consciousness, Memory and Language](https://www.studystore.co/practice/6b/): Memory systems, encoding, retrieval and forgetting, and the biology of memory.
+- [6C: Emotion and Stress](https://www.studystore.co/practice/6c/): Theories of emotion, the limbic system, autonomic arousal and stress.
+- [7A: Biological and Individual Influences on Behavior](https://www.studystore.co/practice/7a/): Psychological disorders, their diagnosis and their biological bases.
+- [7B: Social Processes and Group Behavior](https://www.studystore.co/practice/7b/): Conformity, obedience, group performance and group decision making.
+- [7C: Learning and Attitude Change](https://www.studystore.co/practice/7c/): Classical and operant conditioning, reinforcement schedules and cognitive learning.
+- [8A: Self-Concept, Identity and Personality Formation](https://www.studystore.co/practice/8a/): Erikson, Freud, Kohlberg, Vygotsky, Mead and identity development.
+- [8B: Social Thinking: Attribution, Prejudice and Stereotypes](https://www.studystore.co/practice/8b/): Attribution theory, attribution biases, halo effect and impression formation.
+- [8C: Social Interactions and Relationships](https://www.studystore.co/practice/8c/): Statuses, roles, groups, networks, bureaucracy and dramaturgy.
+- [9A: Social Structure, Theories and Institutions](https://www.studystore.co/practice/9a/): Functionalism, conflict theory, symbolic interactionism and other sociological paradigms.
+- [9B: Demographics and Demographic Change](https://www.studystore.co/practice/9b/): Population growth, demographic transition, pyramids, dependency ratios and migration.
+- [10A: Social Inequality and Health Disparities](https://www.studystore.co/practice/10a/): Social class, mobility, poverty, meritocracy and social capital.
+- [CARS: Critical Analysis and Reasoning Skills](https://www.studystore.co/practice/cars/): Original humanities and social science passages with main idea, function, tone, inference, application and strengthen or weaken questions.
+
+## Free notes
+
+- [Free MCAT study notes](https://www.studystore.co/notes/)
+
+## Study packs
+
+- [All MCAT packs and bundles](https://www.studystore.co/products/)
+- [Bio/Biochem Complete Section](https://www.studystore.co/products/bundle-bio-biochem): $69, 9 packs
+- [Chem/Phys Complete Section](https://www.studystore.co/products/bundle-chem-phys): $69, 10 packs
+- [Psych/Soc Complete Section](https://www.studystore.co/products/bundle-psych-soc): $59, 12 packs
+- [Complete MCAT (all sections plus CARS)](https://www.studystore.co/products/bundle-complete-mcat): $119, 32 packs
+- [Amino Acids, Proteins and Enzymes](https://www.studystore.co/products/1a-amino-acids-proteins): MCAT 1A pack, $19
+- [Metabolism and Bioenergetics](https://www.studystore.co/products/1d-metabolism-bioenergetics): MCAT 1D pack, $16
+- [DNA, Genetic Information and Gene Expression](https://www.studystore.co/products/1b-dna-gene-expression): MCAT 1B pack, $17
+- [Biologically Relevant Molecules and Organic Reactivity](https://www.studystore.co/products/5d-biological-molecules-orgo): MCAT 5D pack, $15
+- [Nervous and Endocrine Systems](https://www.studystore.co/products/3a-nervous-endocrine): MCAT 3A pack, $16
+- [Organ Systems](https://www.studystore.co/products/3b-organ-systems): MCAT 3B pack, $17
+- [Cells, Membranes and Tissues](https://www.studystore.co/products/2a-cells-membranes): MCAT 2A pack, $15
+- [Chemical Thermodynamics and Kinetics](https://www.studystore.co/products/5e-thermo-kinetics): MCAT 5E pack, $14
+- [Water, Solutions, Acids and Bases](https://www.studystore.co/products/5a-solutions-acids-bases): MCAT 5A pack, $14
+- [Electrostatics, Circuits, Magnetism and Electrochemistry](https://www.studystore.co/products/4c-electricity-electrochem): MCAT 4C pack, $15
+- [Motion, Forces, Work and Energy](https://www.studystore.co/products/4a-motion-forces-energy): MCAT 4A pack, $14
+- [Fluids and Gas Behavior](https://www.studystore.co/products/4b-fluids-gases): MCAT 4B pack, $13
+- [Waves, Sound, Light and Optics](https://www.studystore.co/products/4d-light-sound-optics): MCAT 4D pack, $14
+- [Heredity, Population Genetics and Evolution](https://www.studystore.co/products/1c-heredity-evolution): MCAT 1C pack, $15
+- [Cell Division, Development and Reproduction](https://www.studystore.co/products/2c-cell-division-development): MCAT 2C pack, $13
+- [Prokaryotes, Viruses and Microbial Genetics](https://www.studystore.co/products/2b-prokaryotes-viruses): MCAT 2B pack, $13
+- [Bonding, Molecular Structure and Stereochemistry](https://www.studystore.co/products/5b-molecules-bonding-stereo): MCAT 5B pack, $13
+- [Atoms, Nuclear Chemistry and the Periodic Table](https://www.studystore.co/products/4e-atoms-nuclear-periodic): MCAT 4E pack, $14
+- [Separations, Purification and Spectroscopy](https://www.studystore.co/products/5c-separations-spectroscopy): MCAT 5C pack, $13
+- [Attention, Cognition, Consciousness, Memory and Language](https://www.studystore.co/products/6b-cognition-memory-consciousness): MCAT 6B pack, $14
+- [Biological and Individual Influences on Behavior](https://www.studystore.co/products/7a-individual-behavior): MCAT 7A pack, $14
+- [Sensation and Perception](https://www.studystore.co/products/6a-sensation-perception): MCAT 6A pack, $12
+- [Social Thinking: Attribution, Prejudice and Stereotypes](https://www.studystore.co/products/8b-social-thinking): MCAT 8B pack, $12
+- [Social Processes and Group Behavior](https://www.studystore.co/products/7b-social-processes): MCAT 7B pack, $12
+- [Learning and Attitude Change](https://www.studystore.co/products/7c-learning-behavior-change): MCAT 7C pack, $12
+- [Social Structure, Theories and Institutions](https://www.studystore.co/products/9a-social-structure): MCAT 9A pack, $12
+- [Social Inequality and Health Disparities](https://www.studystore.co/products/10a-social-inequality): MCAT 10A pack, $12
+- [Self-Concept, Identity and Personality Formation](https://www.studystore.co/products/8a-self-identity): MCAT 8A pack, $12
+- [Social Interactions and Relationships](https://www.studystore.co/products/8c-social-interactions): MCAT 8C pack, $12
+- [Emotion and Stress](https://www.studystore.co/products/6c-emotion-stress): MCAT 6C pack, $12
+- [Demographics and Demographic Change](https://www.studystore.co/products/9b-demographics): MCAT 9B pack, $12
+- [CARS Strategy and Reasoning Skills](https://www.studystore.co/products/cars-strategy): MCAT CARS pack, $12
+
+## Policies
+
+- [Refund policy](https://www.studystore.co/refund): 14-day, no-questions-asked refund on every digital pack
+- [Privacy policy](https://www.studystore.co/privacy)
+- [Terms of sale](https://www.studystore.co/terms)
+- [Support](https://www.studystore.co/support): support@studystore.co

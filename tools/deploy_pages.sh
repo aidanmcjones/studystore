@@ -13,7 +13,7 @@ rm -rf .deploy && mkdir .deploy
 rsync -a --prune-empty-dirs \
   --exclude '.*' --exclude '__pycache__/' --exclude '/tools/*.sh' --exclude '/tools/*.py' --exclude 'templates/' --exclude 'content/' \
   --exclude 'db/' --exclude 'functions/' --exclude 'node_modules/' \
-  --include '*/' --include '*.html' --include 'sitemap.xml' --include 'robots.txt' \
+  --include '*/' --include '*.html' --include 'sitemap.xml' --include 'robots.txt' --include 'llms.txt' \
   --include '[0-9a-f]*[0-9a-f].txt' --include 'experiments.json' --include '/_redirects' --include '/_headers' \
   --include 'assets/**.css' --include 'assets/**.js' --include 'assets/**.png' --include 'assets/**.jpg' \
   --include 'assets/**.webp' --include 'assets/**.svg' --include '/assets/free/*.pdf' \
