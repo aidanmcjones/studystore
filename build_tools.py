@@ -61,7 +61,8 @@ FAQ = {
   ("Which MCAT dates are included?", "The 35 test dates in the published 2027 calendar, from January 15 to September 11, 2027. Always confirm your date and registration on the AAMC website."),
   ("How does the plan choose what to study each week?", "Content review hours are split across the AAMC content categories in proportion to how many subtopics each covers, with extra weight for the sections you mark as weak. Later weeks shift toward practice and targeted review, and CARS gets steady weekly time."),
   ("Does the plan predict my score?", "No. It organizes your time. It makes no claim about score outcomes."),
-  ("Is my data sent anywhere?", "No. The plan is built in your browser. The calendar file and print view are created on your device."),
+  ("Is my data sent anywhere?", "No. The plan is built in your browser. The calendar file, the spreadsheet and the print view are created on your device."),
+  ("Is there a Notion version of this MCAT schedule template?", "There is no separate Notion template file. Build your plan, choose Download spreadsheet (.csv), then use Notion's Import option and pick CSV. Notion turns the file into a table with one row per week, which you can then edit, filter or turn into a board."),
  ],
  "mcat-percentile": [
   ("Where do the percentile numbers come from?", "From the AAMC table Summary of MCAT Total and Section Scores, Percentile Ranks in Effect May 1, 2026 to April 30, 2027, based on all MCAT results from 2023, 2024 and 2025. StudyStore transcribed the numbers and checked them against the source."),
@@ -212,6 +213,14 @@ def build(emit, site, products, notes_meta, notes_by_aamc=None, practice_by_aamc
 <tr><td>Final stretch</td><td>The last week</td><td>Light timed sets only, no new content in the last two days, and time for sleep and logistics.</td></tr>
 </tbody></table></div>
 <p>To turn this template into your own schedule, use the generator above and fill in your test date, start date and weekly hours.</p>
+<h2>Use your plan in Notion, Google Sheets or Excel</h2>
+<p>After you build a plan, choose <strong>Download spreadsheet (.csv)</strong>. The file has one row per week plus test day, with columns for the dates, phase, topics, content or review hours, practice hours, CARS hours and any full-length exam.</p>
+<ul>
+<li><strong>Notion:</strong> use Notion's Import option, choose CSV and pick the file. Notion makes a table with one row per week. Add a checkbox column to tick weeks off, or switch the view to a board grouped by phase.</li>
+<li><strong>Google Sheets:</strong> choose File, then Import, then Upload, and pick the file.</li>
+<li><strong>Excel or Numbers:</strong> open the file directly.</li>
+</ul>
+<p>To put the plan on your calendar instead, choose <strong>Download calendar (.ics)</strong> and import it into Google Calendar, Apple Calendar or Outlook.</p>
 <p>The plan organizes your time and makes no claim about score outcomes. Adjust it to your own situation, and check dates and registration deadlines on the AAMC website. To see what a target score means in percentile terms, use the <a href="mcat-percentile.html">percentile lookup</a>.</p>""",
          f'<script type="application/json" id="sched-data">{jsn(sched)}</script>', embed=False)
 
