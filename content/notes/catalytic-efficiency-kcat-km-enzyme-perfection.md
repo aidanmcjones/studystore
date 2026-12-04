@@ -4,8 +4,8 @@ description: What turnover number kcat and catalytic efficiency kcat/Km tell you
 product: 1a-amino-acids-proteins
 published: 2026-11-09
 related: michaelis-menten-and-lineweaver-burk, enzyme-inhibition-types-compared, uncompetitive-inhibition-lineweaver-burk-parallel-lines
-seo_title: kcat, Km and Catalytic Efficiency | MCAT
-seo_description: kcat is turnover number, kcat/Km is catalytic efficiency. How to calculate both from Vmax, compare enzymes, and avoid MCAT traps, with a quiz.
+seo_title: Catalytic Efficiency (kcat/Km) Explained | MCAT
+seo_description: Catalytic efficiency is kcat/Km. How to get kcat from Vmax and enzyme concentration, compare two enzymes, and spot catalytic perfection, with a quiz.
 ---
 
 **k<sub>cat</sub>** (turnover number) is how many substrate molecules one enzyme active site converts to product per second when saturated: **k<sub>cat</sub> = V<sub>max</sub> / [E]<sub>total</sub>**. **Catalytic efficiency** is **k<sub>cat</sub>/K<sub>m</sub>**, which combines speed (k<sub>cat</sub>) with how well the enzyme grabs substrate (low K<sub>m</sub> means high apparent affinity). Bigger is better for both.
