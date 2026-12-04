@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-03T11:20:14Z",
-  "theme": "topic_of_the_week",
+  "updated": "2026-12-04T21:04:03Z",
+  "theme": "free_sampler_push",
   "note": "Edited by ops/experiments.py and the marketing job. Variant ids are never reused. Text must be true of the product. {orig} is replaced with the element's original text (used to keep prices in sync with site.json).",
   "experiments": [
     {
@@ -171,7 +171,7 @@
         {
           "id": "a",
           "status": "active",
-          "weight": 0.6469,
+          "weight": 0.6321,
           "created": "2026-10-20",
           "angle": "control: bare price",
           "fields": {
@@ -181,7 +181,7 @@
         {
           "id": "b",
           "status": "active",
-          "weight": 0.1679,
+          "weight": 0.1756,
           "created": "2026-10-20",
           "angle": "one-time, no subscription",
           "fields": {
@@ -203,7 +203,7 @@
         {
           "id": "d",
           "status": "active",
-          "weight": 0.1852,
+          "weight": 0.1923,
           "created": "2026-10-20",
           "angle": "one-time plus refund, catalog-neutral",
           "theme": "free_sampler_push",
