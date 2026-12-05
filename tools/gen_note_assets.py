@@ -2007,5 +2007,42 @@ DIAGRAMS.update({
     "acid-base-extraction": abx_ionization,
 })
 
+
+def sep_flow():
+    # Decision chart: the property that differs, then the technique that uses it.
+    fig, ax = plt.subplots(figsize=(9, 5.6))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 62)
+    ax.axis("off")
+
+    def box(x, y, w, h, text, fc, ec, fs=9.5, bold=False, color=INK):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", fc=fc, ec=ec, lw=1.5))
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs,
+                fontweight="bold" if bold else "normal", color=color)
+
+    def arrow(x1, y1, x2, y2):
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color=MUTED, lw=1.3))
+
+    box(35, 50, 30, 8, "What differs?", INK, INK, fs=11, bold=True, color="white")
+    cols = [
+        (1, "Boiling point\n(liquids)", "Simple, fractional\nor vacuum\ndistillation"),
+        (21, "Solubility\nor charge", "Extraction\n(acid-base)"),
+        (41, "Hot vs cold\nsolubility\n(solid)", "Recrystallization,\nthen vacuum\nfiltration"),
+        (61, "Polarity, size,\ncharge, binding", "TLC, column, GC,\nHPLC, size-excl.,\nion-exch., affinity"),
+        (81, "Size, charge or\ndensity (particles,\nmacromolecules)", "Centrifugation;\ngels (SDS-PAGE,\nnative, IEF)"),
+    ]
+    for x, prop, tech in cols:
+        box(x, 26, 18, 11, prop, CARD, TEAL, fs=9)
+        box(x, 3, 18, 14, tech, "#fbe9df", ACC, fs=8.2)
+        arrow(50, 49.5, x + 9, 37.8)
+        arrow(x + 9, 25.5, x + 9, 17.8)
+    ax.text(0, 62, "Choosing a separation technique", fontsize=12, fontweight="bold", va="top")
+    save(fig, "mcat-separation-techniques")
+
+
+DIAGRAMS.update({
+    "mcat-separation-techniques": sep_flow,
+})
+
 if __name__ == "__main__":
     main()
