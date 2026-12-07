@@ -32,13 +32,28 @@ Always convert temperature to kelvin (K = degrees C + 273). Using Celsius is the
 
 In a mixture, each gas contributes as if it were alone, and the total pressure is the sum of the partial pressures. The partial pressure of gas A is its mole fraction times the total pressure: P_A = X_A x P_total. This is how alveolar oxygen and nitrogen pressures are worked out in respiratory questions.
 
-## Ideal versus real gases
+## Ideal gas assumptions
 
-The ideal model assumes gas particles have negligible volume and no intermolecular attractions, and collide elastically. Real gases deviate at **high pressure** (particle volume matters) and **low temperature** (attractions matter). A gas behaves most ideally at high temperature and low pressure.
+PV = nRT is exact only for a gas that meets the assumptions of **kinetic molecular theory**. The MCAT expects you to know all five:
 
-## Kinetic molecular theory
+1. **Particles have negligible volume.** The molecules take up essentially none of the container's volume.
+2. **No intermolecular forces.** Particles neither attract nor repel each other between collisions.
+3. **Collisions are perfectly elastic.** Total kinetic energy is conserved when particles hit each other or the walls.
+4. **Particles move constantly and randomly in straight lines.** Pressure comes from their collisions with the container walls.
+5. **Average kinetic energy depends only on absolute temperature.** It is (3/2)k<sub>B</sub>T per molecule, or (3/2)RT per mole, and is the same for every gas at the same temperature.
 
-Average kinetic energy is proportional to absolute temperature and does not depend on the identity of the gas. At the same temperature, lighter molecules move faster. Graham's law says the rate of effusion is inversely proportional to the square root of molar mass.
+## When the assumptions fail: real gases
+
+Real gases deviate most at **high pressure** and **low temperature**, because those are the conditions that break assumptions 1 and 2.
+
+- **High pressure breaks assumption 1.** The particles are crowded, so their own volume is a real fraction of the container. The actual volume is larger than PV = nRT predicts.
+- **Low temperature breaks assumption 2.** Slow particles feel each other's attractions, which pull them inward so they hit the walls with less force. The measured pressure is lower than PV = nRT predicts, and near the boiling point the gas condenses.
+- **Most ideal:** high temperature and low pressure, with small nonpolar gases such as He and H<sub>2</sub>. Large or polar gases such as NH<sub>3</sub> and water vapor deviate more.
+- **Van der Waals equation:** (P + an<sup>2</sup>/V<sup>2</sup>)(V &minus; nb) = nRT. The *a* term corrects for attractions and the *b* term for particle volume. Know what each term fixes; you will not need to compute with it.
+
+## Molecular speed and Graham's law
+
+Because average kinetic energy is set by temperature alone, lighter molecules move faster at the same temperature. Graham's law says the rate of effusion is inversely proportional to the square root of molar mass.
 
 ## Common traps
 
@@ -51,7 +66,8 @@ Average kinetic energy is proportional to absolute temperature and does not depe
 - PV = nRT; hold variables constant to get each law.
 - Boyle inverse P-V; Charles and Gay-Lussac direct with T in kelvin.
 - Total pressure is the sum of partial pressures.
-- Real gases deviate at high pressure and low temperature.
+- Ideal gases have negligible particle volume, no attractions and elastic collisions.
+- Real gases deviate at high pressure (volume matters) and low temperature (attractions matter).
 
 :::quiz
 Q: What is the relationship between pressure and volume at constant temperature and moles?
@@ -62,6 +78,6 @@ Q: What is the volume of one mole of ideal gas at STP?
 A: About 22.4 L.
 Q: How is the partial pressure of a gas in a mixture found?
 A: Mole fraction times total pressure (Dalton's law).
-Q: Under what conditions do real gases deviate most from ideal behavior?
-A: High pressure and low temperature.
+Q: Which ideal gas assumption fails at high pressure, and which fails at low temperature?
+A: Negligible particle volume fails at high pressure; no intermolecular attractions fails at low temperature.
 :::
