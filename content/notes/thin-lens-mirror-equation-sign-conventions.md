@@ -5,8 +5,11 @@ seo_title: Thin Lens and Mirror Equation Sign Conventions
 seo_description: Solve lens and mirror problems with 1/f = 1/do + 1/di using one sign convention, an image table and four worked examples.
 product: 4d-light-sound-optics
 published: 2026-10-20
+updated: 2026-12-08
 related: concave-vs-convex-mirrors-focal-length-sign
 ---
+
+> **Quick answer: the sign convention for mirrors and lenses.** Use 1/f = 1/d<sub>o</sub> + 1/d<sub>i</sub> for both. **f is positive for converging elements (concave mirror, convex lens) and negative for diverging ones (convex mirror, concave lens).** **d<sub>i</sub> is positive for a real image** (in front of a mirror, on the far side of a lens) **and negative for a virtual image.** **m is positive for an upright image and negative for an inverted one.** A real object always has positive d<sub>o</sub>.
 
 One equation handles every thin lens and spherical mirror: **1/f = 1/d<sub>o</sub> + 1/d<sub>i</sub>**, with magnification **m = -d<sub>i</sub>/d<sub>o</sub>**. The sign conventions are what make it work. Converging elements (concave mirrors and convex lenses) have positive f, diverging elements (convex mirrors and concave lenses) have negative f, a positive d<sub>i</sub> means a real image, and a positive m means an upright image. Learn those four rules once and you never need separate formulas for mirrors and lenses.
 
@@ -37,6 +40,20 @@ Two ideas make the table memorable.
 **Converging gets a plus, whatever the surface is called.** The words flip between mirrors and lenses, which is the most common source of sign errors. A concave mirror curves in like a cave and gathers light to a focus. A convex lens is thick in the middle and also gathers light. Both are converging, both get positive f. Their partners, the convex mirror and the concave lens, both spread light out and get negative f.
 
 A quick check for a single element with a real object: a real image is always inverted, and a virtual image is always upright. If your answer has a real, upright image from one lens, a sign went wrong.
+
+## If your class uses the Cartesian sign convention
+
+Some physics courses, including many outside the US, use the Cartesian convention instead. Every distance is measured from the mirror or lens, and it is positive in the direction the incoming light travels and negative against it. With light drawn moving left to right, a real object sits on the left, so its distance u is negative. That convention changes the formulas:
+
+| | Mirror | Lens |
+|---|---|---|
+| Equation | 1/v + 1/u = 1/f | 1/v - 1/u = 1/f |
+| Magnification | m = -v/u | m = v/u |
+| Converging element | Concave mirror: f negative | Convex lens: f positive |
+| Diverging element | Convex mirror: f positive | Concave lens: f negative |
+| Real image | v negative (in front of the mirror) | v positive (far side of the lens) |
+
+Both conventions give the same physical answer, and the sign of m means the same thing in both (positive is upright). To move between them, set d<sub>o</sub> = -u for both elements. For a mirror, d<sub>i</sub> = -v and f flips sign. For a lens, d<sub>i</sub> = v and f keeps its sign. Common MCAT prep materials and many US textbooks use the convention on this page, where real is positive, so it is the one to practice for the exam. Just do not mix the two inside one problem.
 
 ## What the image looks like, case by case
 
