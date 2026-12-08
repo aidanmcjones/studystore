@@ -53,7 +53,7 @@ Some physics courses, including many outside the US, use the Cartesian conventio
 | Diverging element | Convex mirror: f positive | Concave lens: f negative |
 | Real image | v negative (in front of the mirror) | v positive (far side of the lens) |
 
-Both conventions give the same physical answer, and the sign of m means the same thing in both (positive is upright). To move between them, set d<sub>o</sub> = -u for both elements. For a mirror, d<sub>i</sub> = -v and f flips sign. For a lens, d<sub>i</sub> = v and f keeps its sign. MCAT prep materials and most US textbooks use the convention on this page, where real is positive, so it is the one to practice for the exam. Just do not mix the two inside one problem.
+Both conventions give the same physical answer, and the sign of m means the same thing in both (positive is upright). To move between them, set d<sub>o</sub> = -u for both elements. For a mirror, d<sub>i</sub> = -v and f flips sign. For a lens, d<sub>i</sub> = v and f keeps its sign. Common MCAT prep materials and many US textbooks use the convention on this page, where real is positive, so it is the one to practice for the exam. Just do not mix the two inside one problem.
 
 ## What the image looks like, case by case
 
