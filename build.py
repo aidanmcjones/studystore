@@ -14,6 +14,7 @@ from mdlite import convert, parse_frontmatter, extract_quiz, lint as md_lint
 import safeurl
 import qbank_downloads as QD
 import qbank_shots as QS
+import binder_hero as BH
 import products_build as PB  # catalog product/bundle/thanks pages (G01)
 import practice_build
 from assetver import version_assets
@@ -636,7 +637,7 @@ def qbank_subs(body):
                            + ' ' + btn(m["checkout_url"], trial.format(m["price"]), "qbank-monthly", "btn ghost") + '</p>',
             "qb_price": q["price"], "qb_price_monthly": m["price"],
             "qb_save_pct": f'{round(100 * (1 - q["price_usd"] / (12 * m["price_usd"])))}%',
-            "qb_version": q["version"], **QD.tokens(q), **QS.tokens(), "qb_shot_home_lazy": QS.figure("home"),
+            "qb_version": q["version"], **QD.tokens(q), **QS.tokens(), **BH.tokens(q), "qb_shot_home_lazy": QS.figure("home"),
             "qb_releases": "<ul>" + "".join(rel) + "</ul>"}
     for k, v in subs.items():
         body = body.replace(f"%%{k}%%", v)
@@ -644,7 +645,7 @@ def qbank_subs(body):
 
 for tpl, out, title, desc, noindex in PAGES:
     body = (ROOT / "templates" / tpl).read_text()
-    if tpl.startswith("qbank") or tpl == "index.html":  # the home page carries the Binder band
+    if tpl.startswith("qbank") or tpl == "index.html":  # the home page carries the Binder hero
         body = qbank_subs(body)
     _u = BASE + "/" if out == "index.html" else f"{BASE}/{out}"
     if noindex:

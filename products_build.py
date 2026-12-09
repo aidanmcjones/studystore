@@ -757,9 +757,9 @@ def build_all(site, items, emit):
          '<section><div class="wrap narrow">{{waitlist}}</div></section>',
          head_extra=LD(CRUMBS(("MCAT packs", f"{site['base_url']}/products/index.html"))))
     def _thanks_body():
-        import qbank_downloads as QD
+        import qbank_downloads as QD, binder_hero as BH
         body = (ROOT / "templates" / "thanks.html").read_text()
-        for k, v in QD.tokens(site["qbank"]).items():
+        for k, v in {**QD.tokens(site["qbank"]), **BH.tokens(site["qbank"])}.items():
             body = body.replace(f"%%{k}%%", v)
         return body
     emit("thanks.html", "Thank you | StudyStore", "Your StudyStore download.",
