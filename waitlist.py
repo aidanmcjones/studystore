@@ -1,12 +1,12 @@
 """Email list box ("free MCAT sampler" opt-in). Rendered by build.py for {{waitlist}} (whole catalog) and
 {{waitlist:<slug>}} (product and bundle pages).
 
-Double opt-in through the income-brain subscribe contract (marketing/SPEC-shared.md section 2):
-  POST https://income-brain.premed-toolkit.workers.dev/api/subscribe
+Double opt-in contract (list "studystore-mcat"):
+  POST /api/subscribe (same origin, functions/api/subscribe.js)
   {email, list_id: "studystore-mcat", consent_text, source_url, utm: {source, medium, campaign}, website}
-assets/js/waitlist.js sends that JSON straight to the brain (CORS allows www.studystore.co). Without JS the
-form is a plain post to the same-origin /api/subscribe (functions/api/subscribe.js), which forwards the same
-contract server side. Nothing is emailed until the visitor clicks the link in the confirm email.
+assets/js/waitlist.js posts that JSON to the form's data-endpoint, /api/subscribe. Without JS the form is a plain
+post to the same URL. The function stores the address in D1 `subscribers` as pending. Nothing is emailed until the
+visitor clicks the link in a later confirm email.
 
 The consent text is shown verbatim next to the button and sent as consent_text; CONSENT_TEXT is the single
 source of truth (subscribe.js keeps an allowlist that must contain it; tests/subscribe_test.mjs checks).
@@ -17,7 +17,7 @@ the box never states a number the site does not have.
 """
 import html
 
-BRAIN_SUBSCRIBE_URL = "https://income-brain.premed-toolkit.workers.dev/api/subscribe"
+SUBSCRIBE_URL = "/api/subscribe"
 LIST_ID = "studystore-mcat"
 CONSENT_TEXT = ("Email me free MCAT notes, practice sets and new packs from StudyStore. "
                 "Double opt-in, unsubscribe in one click.")
@@ -62,7 +62,7 @@ def signup(root):
 <p>Enter your email and download a real page set from a paid pack: the {SAMPLE_NAME}. Confirm your email and short MCAT lessons follow. Free, no card.</p>
 <p>Prefer not to sign up? The sampler is open to everyone: <a href="{root}notes/index.html" data-track="sampler">free notes</a>, <a href="{root}practice/index.html" data-track="sampler">practice sets</a> and the <a href="{root}tools/mcat-study-schedule.html">study schedule generator</a>.</p>
 </div>
-<form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{BRAIN_SUBSCRIBE_URL}">
+<form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{SUBSCRIBE_URL}">
 <label for="su-email">Email</label>
 <input id="su-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
 <div class="rhp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -86,7 +86,7 @@ def capture(root, uid="cc", label=CAPTURE_LABEL, button=CAPTURE_BUTTON, extra_cl
     appears in place as soon as the form is sent (_done), so the sample never waits on the confirm email."""
     consent = html.escape(CONSENT_TEXT)
     return f"""<section class="waitlist waitlist-cta{(' ' + extra_class) if extra_class else ''}" aria-label="Free cheat sheet by email">
-<form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{BRAIN_SUBSCRIBE_URL}">
+<form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{SUBSCRIBE_URL}">
 <label for="{uid}-email">{html.escape(label)}</label>
 <input id="{uid}-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
 <div class="rhp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -112,7 +112,7 @@ def box(root, launch=True):
 <p>{lead}</p>
 <p>Free sampler, no signup needed: {_sampler_line(root)}.</p>
 </div>
-<form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{BRAIN_SUBSCRIBE_URL}">
+<form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{SUBSCRIBE_URL}">
 <label for="wl-email">Email</label>
 <input id="wl-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
 <div class="rhp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>

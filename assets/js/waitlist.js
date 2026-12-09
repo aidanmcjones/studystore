@@ -1,8 +1,7 @@
-/* StudyStore free sampler opt-in (built by waitlist.py). Double opt-in via the income-brain subscribe contract.
+/* StudyStore free sampler opt-in (built by waitlist.py). Double opt-in contract, stored by /api/subscribe.
  * Enhances form[data-waitlist]: POSTs JSON {email, list_id, consent_text, source_url, utm:{source,medium,campaign},
- * website} to the form's data-endpoint (the brain Worker; CORS allows www.studystore.co). 202 means a confirm
- * email is on its way. If the brain is unreachable or not live yet (network error, 404, 5xx, 501) the same JSON
- * goes to the same-origin /api/subscribe, which forwards it or keeps it pending for a later confirm email.
+ * website} to the form's data-endpoint (same-origin /api/subscribe), which keeps the address pending for a later
+ * confirm email. A network error or 5xx shows a retry message.
  * On success it shows the message in place, moves focus to it, and records an anonymous 'subscribe' event through
  * exp.js (window.ssTrack). The email itself is never sent to analytics. Without JS the form is a plain HTML post
  * to /api/subscribe. Exposed for tests: window.ssWaitlist = {payload, classify}. */

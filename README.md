@@ -114,15 +114,13 @@ finds pages through `sitemap.xml` (declared in `robots.txt`) and ordinary crawli
   practice pages, tools, comparison guides). The free sampler (live counts of free notes and practice sets plus the
   schedule tool, set by build.py into `waitlist.STATS`) is the headline offer. The consent text
   (`waitlist.CONSENT_TEXT`) is shown verbatim next to the button with the privacy link.
-- Double opt-in through the income-brain subscribe contract (income-brain `marketing/SPEC-shared.md` section 2,
-  list `studystore-mcat`): `assets/js/waitlist.js` POSTs `{email, list_id, consent_text, source_url, utm, website}`
-  to `https://income-brain.premed-toolkit.workers.dev/api/subscribe`; 202 shows "Check your email". `website` is the
-  honeypot.
-- `functions/api/subscribe.js` (same origin) serves no-JS form posts and the JS fallback: it forwards the same
-  contract to the brain; if the brain is unreachable or not live (501), it keeps the address in D1 `subscribers`
-  with status `pending` (never emailed by ops/launch.py, which reads `active` only). The private repo's
-  `ops/reconfirm_subscribers.py` later sends each pending or old single opt-in address exactly one confirm email
-  (owner-run, gated by outbox item reconfirm-email-001). Legacy single opt-in bodies from cached pages are stored pending too, and a brain 429 or non-email 400 on this server path keeps the address pending instead of losing it. Own per-visitor limit: 5 a minute, 20 a day.
+- Double opt-in contract (list `studystore-mcat`): `assets/js/waitlist.js` POSTs `{email, list_id, consent_text,
+  source_url, utm, website}` to the same-origin `/api/subscribe`. `website` is the honeypot.
+- `functions/api/subscribe.js` (same origin) serves the JS form and no-JS form posts: it validates and keeps the address
+  in D1 `subscribers` with status `pending` (never emailed by ops/launch.py, which reads `active` only). The private
+  repo's `ops/reconfirm_subscribers.py` later sends each pending or old single opt-in address exactly one confirm email
+  (owner-run, gated by outbox item reconfirm-email-001). Legacy single opt-in bodies from cached pages are stored
+  pending too. Own per-visitor limit: 5 a minute, 20 a day. Nothing is forwarded to another service.
 - D1 table `subscribers` (migration `db/migrations/004_subscribers.sql`), unsubscribe `/api/unsubscribe?t=<token>`,
   owner view `/admin/subscribers.html`.
 - Tests: `node tests/subscribe_test.mjs` (server), `node tests/waitlist_js_test.mjs` (browser script, after build).

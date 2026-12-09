@@ -1,5 +1,5 @@
 {
- "_note": "Every Polar checkout URL the catalog (site.json) may contain. Changed only by the owner's product tooling, never by content automation. tests/checkout_lock_test.mjs fails if site.json or any rendered page has a buy.polar.sh URL that is not listed here. Includes the RangeCheck Pro link that templates/rangecheck_support.html carries.",
+ "_note": "Every Polar checkout URL the catalog (site.json) may contain. Changed only by the owner's product tooling, never by content automation. tests/checkout_lock_test.mjs fails if site.json or any rendered page has a buy.polar.sh URL that is not listed here.",
  "checkout_urls": [
   "https://buy.polar.sh/polar_cl_0EKhKMtiraaY63yaYXbK8Td2CRTUNrXWmHhUL4B3UZQ",
   "https://buy.polar.sh/polar_cl_2a9qLudjbQs7jrjXozTbPbv4NWM1TXgkixKh22R6wS8",
@@ -32,7 +32,6 @@
   "https://buy.polar.sh/polar_cl_mKOX6wNcUOe3YUhYTQHFTHJP0w48WysPJhds60OwlQb",
   "https://buy.polar.sh/polar_cl_mY3slQSKPCedrsjdfkzJHUWpYQYbzFN8G6A874Cphp2",
   "https://buy.polar.sh/polar_cl_ptS31PpSSEIQslCs3BVVOH1FnSyG4oU2mPPlP1Wi7Aq",
-  "https://buy.polar.sh/polar_cl_sUpu5djOZXY5cYCkVrcttt5nnwWt3TriORkj84XGdq4",
   "https://buy.polar.sh/polar_cl_uNDlEzNoFExYboa7c9L6El66YJZpEAhzkRGkZ3FIPq6",
   "https://buy.polar.sh/polar_cl_uYKJx537tdUYnp7wDSpPkNvGgsNTibqUFnjsv3ek1Tq",
   "https://buy.polar.sh/polar_cl_ux6oroJQ6RlBNk1GJ6OnxpSQxokiuvMn54qdW2FmsDB",
