@@ -7,6 +7,7 @@
 - [Amino Acid Quiz](https://www.studystore.co/tools/amino-acid-quiz): Free MCAT amino acid quiz with the 20 standard residues: names and codes, structures, side-chain class, charge at a chosen pH and pI. No signup.
 - [pKa and Charge at pH Trainer](https://www.studystore.co/tools/pka-trainer): Free pKa quiz for the MCAT: quiz yourself on pKa values, protonation and peptide charge at any pH with Henderson-Hasselbalch, working shown. No signup.
 - [MCAT Study Schedule Generator](https://www.studystore.co/tools/mcat-study-schedule): A free MCAT study schedule template you fill in with your 2027 test date and weekly hours, plus weak sections and full-length count, for a week-by-week plan. Printable, runs in your browser.
+- [MCAT Notion Template: Content Tracker (CSV)](https://www.studystore.co/tools/mcat-notion-template): Free MCAT Notion template: a CSV with one row per AAMC content category. Import it into Notion, set Status and Confidence, and track your content review.
 - [MCAT Score Calculator: Percentile and Target Score](https://www.studystore.co/tools/mcat-percentile): Free MCAT score calculator: total and section percentile ranks from the official AAMC table (May 2026 to April 2027) and the score for a target percentile.
 - [All free tools](https://www.studystore.co/tools/)
 
