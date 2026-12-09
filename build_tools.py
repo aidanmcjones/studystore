@@ -3,7 +3,7 @@
 Everything is client-side. Data files (data/*.json) are inlined into each page as application/json
 so nothing but HTML, CSS and JS needs to be deployed. Stdlib only.
 """
-import json, html
+import csv, json, html
 import products_build as PB
 import safeurl
 from pathlib import Path
@@ -32,6 +32,8 @@ TOOLS = [
      "Free pKa quiz for the MCAT: quiz yourself on pKa values, protonation and peptide charge at any pH with Henderson-Hasselbalch, working shown. No signup."),
     ("mcat-study-schedule", "MCAT Study Schedule Generator", "MCAT Study Schedule Template and Generator: Free Week-by-Week Plan | StudyStore",
      "A free MCAT study schedule template you fill in with your 2027 test date and weekly hours, plus weak sections and full-length count, for a week-by-week plan. Printable, runs in your browser."),
+    ("mcat-notion-template", "MCAT Notion Template: Content Tracker (CSV)", "Free MCAT Notion Template: Content Tracker to Import (CSV)",
+     "Free MCAT Notion template: a CSV with one row per AAMC content category. Import it into Notion, set Status and Confidence, and track your content review."),
     ("mcat-percentile", "MCAT Score Calculator: Percentile and Target Score", "MCAT Score Calculator: Percentile and Target Score",
      "Free MCAT score calculator: total and section percentile ranks from the official AAMC table (May 2026 to April 2027) and the score for a target percentile."),
 ]
@@ -62,7 +64,12 @@ FAQ = {
   ("How does the plan choose what to study each week?", "Content review hours are split across the AAMC content categories in proportion to how many subtopics each covers, with extra weight for the sections you mark as weak. Later weeks shift toward practice and targeted review, and CARS gets steady weekly time."),
   ("Does the plan predict my score?", "No. It organizes your time. It makes no claim about score outcomes."),
   ("Is my data sent anywhere?", "No. The plan is built in your browser. The calendar file, the spreadsheet and the print view are created on your device."),
-  ("Is there a Notion version of this MCAT schedule template?", "There is no separate Notion template file. Build your plan, choose Download spreadsheet (.csv), then use Notion's Import option and pick CSV. Notion turns the file into a table with one row per week, which you can then edit, filter or turn into a board."),
+  ("Is there a Notion version of this MCAT schedule template?", "There is no separate Notion template file. Build your plan, choose Download spreadsheet (.csv), then use Notion's Import option and pick CSV. Notion turns the file into a table with one row per week, which you can then edit, filter or turn into a board. For tracking content review by category rather than by week, there is also a free MCAT content tracker for Notion you can import the same way."),
+ ],
+ "mcat-notion-template": [
+  ("Is this a Notion template I can duplicate?", "No. It is a CSV file. Notion's Import option turns it into a database in your own workspace, with one row per AAMC content category. There is no template gallery link and no duplicate button."),
+  ("Do I need a paid Notion plan?", "The steps use Notion's CSV import and the board view, which are part of Notion's regular database features. Check Notion's current plan details if anything differs in your workspace."),
+  ("What are the Free notes and Pack columns?", "Free notes holds a link to the matching StudyStore free notes or practice page for that category, when one exists. Pack holds a link to the paid pack for that category, when one exists. Both can be blank, and you can delete either column."),
  ],
  "mcat-percentile": [
   ("Where do the percentile numbers come from?", "From the AAMC table Summary of MCAT Total and Section Scores, Percentile Ranks in Effect May 1, 2026 to April 30, 2027, based on all MCAT results from 2023, 2024 and 2025. StudyStore transcribed the numbers and checked them against the source."),
@@ -76,7 +83,7 @@ FAQ = {
 # Last real content change to each tools page (dateModified and sitemap lastmod). Bump the entry by hand when that
 # page changes. A build-date stamp here re-dirtied the committed pages and sitemap on every build, which made
 # ops/experiments.py refuse every publish ("site repo has other uncommitted edits").
-TOOLS_LASTMOD = {"mcat-study-schedule": "2026-11-14", "index": "2026-11-14"}   # #123 changed the schedule page and its card
+TOOLS_LASTMOD = {"mcat-study-schedule": "2026-12-09", "mcat-notion-template": "2026-12-09", "index": "2026-12-09"}   # #123 changed the schedule page and its card
 TOOLS_LASTMOD_DEFAULT = "2026-11-11"   # #110, the last change to the other tool pages
 def tools_lastmod(slug):
     return TOOLS_LASTMOD.get(slug, TOOLS_LASTMOD_DEFAULT)
@@ -87,8 +94,16 @@ def ld(*objs):
 def jsn(obj):
     return safeurl.json_script(obj, separators=(",", ":"))
 
+# Phrase -> page link inside a FAQ answer (the structured-data copy of the answer stays plain text).
+FAQ_LINKS = {"mcat-study-schedule": [("free MCAT content tracker for Notion", "mcat-notion-template.html")]}
+
 def faq_html(slug):
-    return "".join(f'<details class="q"><summary>{html.escape(q)}</summary><div><p>{html.escape(a)}</p></div></details>' for q, a in FAQ[slug])
+    def ans(a):
+        a = html.escape(a)
+        for phrase, href in FAQ_LINKS.get(slug, []):
+            a = a.replace(html.escape(phrase), f'<a href="{href}">{html.escape(phrase)}</a>', 1)
+        return a
+    return "".join(f'<details class="q"><summary>{html.escape(q)}</summary><div><p>{ans(a)}</p></div></details>' for q, a in FAQ[slug])
 
 def build(emit, site, products, notes_meta, notes_by_aamc=None, practice_by_aamc=None):
     """notes_meta: {slug: title}. notes_by_aamc / practice_by_aamc: {AAMC code: [(slug, title), ...]} for the schedule."""
@@ -223,6 +238,42 @@ def build(emit, site, products, notes_meta, notes_by_aamc=None, practice_by_aamc
 <p>To put the plan on your calendar instead, choose <strong>Download calendar (.ics)</strong> and import it into Google Calendar, Apple Calendar or Outlook.</p>
 <p>The plan organizes your time and makes no claim about score outcomes. Adjust it to your own situation, and check dates and registration deadlines on the AAMC website. To see what a target score means in percentile terms, use the <a href="mcat-percentile.html">percentile lookup</a>.</p>""",
          f'<script type="application/json" id="sched-data">{jsn(sched)}</script>', embed=False)
+
+    # ---------------- notion template (CSV generated from the public catalog) ----------------
+    SEC = {"bio_biochem": "B/B", "chem_phys": "C/P", "psych_soc": "P/S", "cars": "CARS"}
+    rows = []
+    for c in pub:
+        code = c["aamc"].upper()
+        if code in practice:
+            free = f"{base}/practice/{code.lower()}/index.html"
+        elif code in notes:
+            free = f"{base}/notes/{notes[code][0]['slug']}.html"
+        else:
+            free = ""
+        pk = packs.get(code)
+        rows.append([f"{c['aamc']} {c['title']}", SEC[c["section"]], "Not started", "", "", free, f"{base}/{pk['href']}" if pk else ""])
+    csv_path = ROOT / "assets" / "tools" / "mcat-notion-template.csv"
+    with open(csv_path, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["Category", "Section", "Status", "Confidence", "Last reviewed", "Free notes", "Pack"])
+        w.writerows(rows)
+    ntool = f"""<p>A CSV file with {len(rows)} rows, one for each AAMC content category, ready to import into Notion.</p>
+<p><a class="tbtn" href="{{{{root}}}}assets/tools/mcat-notion-template.csv" download>Download the CSV</a></p>
+<p class="meta">Columns: Category, Section, Status, Confidence, Last reviewed, Free notes, Pack.</p>"""
+    page("mcat-notion-template", "MCAT Notion Template: Content Tracker (CSV)",
+         "A free CSV you import into Notion with Import, then CSV. Notion turns it into a database with one row per AAMC content category.",
+         ntool, "",
+         """<h2>How to set it up</h2>
+<ol>
+<li>Download the CSV, then in Notion choose Import in the sidebar and pick CSV. Notion creates a database with one row per category.</li>
+<li>Change the Status property to a Select property, with options such as Not started, Reviewing and Done.</li>
+<li>Change Confidence to a Select property (for example Low, Medium, High) or to a Number property (for example 1 to 5).</li>
+<li>Add a board view and group it by Status, so categories move across columns as you work through them.</li>
+<li>Fill in Last reviewed each time you revisit a category.</li>
+</ol>
+<p>The Free notes column links to a free StudyStore notes or practice page for that category when one exists. Paid packs for a category are linked in the Pack column.</p>
+<p>Planning your weeks too? Use the <a href="mcat-study-schedule.html">study schedule generator</a>. This page is not affiliated with Notion or AAMC.</p>""",
+         embed=False, cta=False)
 
     # ---------------- percentile ----------------
     ptool = f"""<p class="warn" id="expired" hidden><strong>This table has passed its valid date range ({pct["valid_from"]} to {pct["valid_to"]}).</strong> Check AAMC for the current table.</p>
