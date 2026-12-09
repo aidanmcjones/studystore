@@ -242,16 +242,17 @@ def build(emit, site, products, notes_meta, notes_by_aamc=None, practice_by_aamc
     # ---------------- notion template (CSV generated from the public catalog) ----------------
     SEC = {"bio_biochem": "B/B", "chem_phys": "C/P", "psych_soc": "P/S", "cars": "CARS"}
     rows = []
-    for c in pub:
+    nat = lambda c: (int(c["aamc"][:-1]), c["aamc"][-1].upper()) if c["aamc"][:-1].isdigit() else (99, c["aamc"])
+    for c in sorted(pub, key=nat):
         code = c["aamc"].upper()
         if code in practice:
-            free = f"{base}/practice/{code.lower()}/index.html"
+            free = f"{base}/practice/{code.lower()}/"
         elif code in notes:
-            free = f"{base}/notes/{notes[code][0]['slug']}.html"
+            free = f"{base}/notes/{notes[code][0]['slug']}"
         else:
             free = ""
         pk = packs.get(code)
-        rows.append([f"{c['aamc']} {c['title']}", SEC[c["section"]], "Not started", "", "", free, f"{base}/{pk['href']}" if pk else ""])
+        rows.append([f"{c['aamc']} {c['title']}", SEC[c["section"]], "Not started", "", "", free, f"{base}/{pk['href'].removesuffix('.html')}" if pk else ""])
     csv_path = ROOT / "assets" / "tools" / "mcat-notion-template.csv"
     with open(csv_path, "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
