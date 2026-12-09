@@ -82,7 +82,7 @@ finds pages through `sitemap.xml` (declared in `robots.txt`) and ordinary crawli
   `{{feat:*}}` (featured pack) placeholders, never hardcoded. The home page's four scroll-drawn figures (one per MCAT
   section) are inline SVG/HTML in `templates/index.html`, drawn by `assets/js/site.js` from their formulas.
 - Polar (default): Buy buttons are plain links to each item's Polar checkout link (site.json `checkout_url`). The
-  Polar products, downloadable files and links are created by `ops/polar/studystore_polar.py` in the income-brain
+  Polar products, downloadable files and links are created by `ops/polar/studystore_polar.py` in the studystore-private
   repo (ids in `ops/polar/studystore-catalog.json` there). `assets/js/exp.js` appends the visitor's first-touch
   `utm_*` tags and shown experiment variants (`reference_id=ss~<exp>.<variant>~...`) so Polar stores them in the
   checkout metadata. After payment Polar redirects to `/thanks?p=<slug>&checkout_id=...`.
