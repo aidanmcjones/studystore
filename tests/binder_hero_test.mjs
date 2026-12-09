@@ -43,6 +43,9 @@ ok(/<section class="binderphone" id="phone">/.test(bp), "/binder: phone block");
 ok((bp.match(/<h1[\s>]/g) || []).length === 1, "/binder: one h1");
 ok(/<div id="qbank-thanks" hidden>\s*<section class="binderhero"/.test(rd("thanks.html")), "thanks: Binder hero at top level inside #qbank-thanks");
 
+const th = rd("thanks.html");
+ok(/id="download"/.test(th) && th.includes(`href="${q.download_latest.mac}"`) && th.includes(`href="${q.download_latest.win}"`), "thanks: plain list of both download links");
+ok(/clamp\(Math\.max\(0, y - heroEl\.offsetTop\) \/ \(heroEl\.offsetHeight/.test(rd("assets/js/site.js")), "site.js: scroll scene measured from the offer hero's own top");
 const css = rd("assets/style.css");
 ok(/@media \(prefers-reduced-motion:reduce\)\{\.binderhero/.test(css), "style.css: reduced-motion rule for the Binder hero");
 

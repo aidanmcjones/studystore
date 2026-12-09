@@ -153,7 +153,7 @@
     if (phbar) phbar.style.setProperty("--p", p.toFixed(4));
     if (phread) { phread.textContent = ph.toFixed(1); H.style.setProperty("--ph", indicator(ph)); }
     if (heroEl) {
-      var d = clamp(y / (heroEl.offsetHeight * 0.85), 0, 1);
+      var d = clamp(Math.max(0, y - heroEl.offsetTop) / (heroEl.offsetHeight * 0.85), 0, 1); // from the hero's own top (the Binder hero sits above it on home)
       if (helix) helix.denature(d);
       heroEl.classList.toggle("denat", d > 0.55);
     }
