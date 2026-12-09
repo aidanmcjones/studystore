@@ -1889,20 +1889,59 @@
   },
   "qbank": {
     "name": "Binder",
-    "price": "$29",
-    "price_usd": 29,
-    "version": "1.0.8",
-    "checkout_url": "https://buy.polar.sh/polar_cl_VI11xjqetKpwMwcDMzuK1JPjJVykp6B5l3c7Z4DBiv5",
-    "bundle": {
-      "name": "Binder + Complete MCAT",
-      "price": "$129",
-      "price_usd": 129,
-      "list_usd": 148,
-      "pack_bundle": "bundle-complete-mcat",
-      "checkout_url": "https://buy.polar.sh/polar_cl_YyLoAHuUwOgE4HV6WU5GwZSnN4rRIt9cqSExQ3zCvzr"
+    "price": "$18/year",
+    "price_usd": 18,
+    "monthly": {
+      "price": "$2/month",
+      "price_usd": 2,
+      "checkout_url": "https://buy.polar.sh/polar_cl_SQZ4gWOEAgT4eEswhIWEFh0VkCpXaWANgLeiN3hhFxt"
     },
+    "trial_days": 14,
+    "web_app_url": "https://app.studystore.co/",
+    "version": "1.0.8",
+    "checkout_url": "https://buy.polar.sh/polar_cl_vSESFc3f4tkZHgAvG2Sjc19At03najuZN2u8b1VJIoT",
     "source_base": "https://source.studystore.co/binder",
     "releases": [
+      {
+        "version": "1.0.13",
+        "file": "binder-1.0.13-source.tar.gz",
+        "sha256": "3357f0774a546629c35b34cebf7f286d039c04567fd65061a661255be1af8ce3",
+        "size_bytes": 6221808,
+        "date": "2026-12-08",
+        "uploaded": true
+      },
+      {
+        "version": "1.0.12",
+        "file": "binder-1.0.12-source.tar.gz",
+        "sha256": "7a494df06fa7023e55d36251582411df98556294b07217453a936a5767e1d40d",
+        "size_bytes": 6220643,
+        "date": "2026-12-08",
+        "uploaded": true
+      },
+      {
+        "version": "1.0.11",
+        "file": "binder-1.0.11-source.tar.gz",
+        "sha256": "0aedd609a132cb4f89d05982dbcdad46c9c7c09f16c76c7d3dd90d3c4f0ec1a4",
+        "size_bytes": 6220572,
+        "date": "2026-12-08",
+        "uploaded": true
+      },
+      {
+        "version": "1.0.10",
+        "file": "binder-1.0.10-source.tar.gz",
+        "sha256": "bf69b75169cd2f601d9a1e613eec6723112b7bd818f5c43a9a49d209db7a4ca5",
+        "size_bytes": 6166107,
+        "date": "2026-12-08",
+        "uploaded": true
+      },
+      {
+        "version": "1.0.9",
+        "file": "binder-1.0.9-source.tar.gz",
+        "sha256": "e4c29e14a02583810232368ff8ccd86db652af39f71a8f74fbcd77ec2f8e03b5",
+        "size_bytes": 6139515,
+        "date": "2026-12-08",
+        "uploaded": true
+      },
       {
         "version": "1.0.8",
         "file": "binder-1.0.8-source.tar.gz",

@@ -43,8 +43,8 @@ PAGES = [
      "StudyStore sets no cookies. Anonymous first-party page and click counts, and your email only if you join the email list. Payments by " + site["merchant"] + ".", False),
     ("support.html", "support.html", "Support | StudyStore",
      "Help with StudyStore MCAT pack downloads, refunds and problem reports.", False),
-    ("qbank.html", "binder.html", "Binder: flashcard app with deadline-aware scheduling | StudyStore",
-     "Binder shows each flashcard right before you'd forget it, so you review less and remember more. One window, opens your existing deck files. $29 one-time.", False),
+    ("qbank.html", "binder.html", "Binder: a clean flashcard app for med, vet, dental and pre-med students | StudyStore",
+     "Binder shows each flashcard right before you'd forget it. Opens your .apkg decks with their review history, on Mac, Windows and phone. $2 a month or $18 a year, 14-day free trial.", False),
     ("qbank_source.html", "binder/source.html", "Binder source code (AGPL-3) | StudyStore",
      "Source code for every Binder release under the GNU AGPL-3.0. The full license and credits are inside the tarball and in the app's licenses view.", True),
     ("404.html", "404.html", "Page not found | StudyStore", "Page not found.", True),
@@ -612,11 +612,11 @@ practice_build.build_all(emit, ROOT, PRACTICE, PRACTICE_CATS, {n["slug"]: n for 
 # ---------- regular pages ----------
 # Pages whose own "last updated" date differs from site.json `updated` (sitemap lastmod must match the page).
 PAGE_LASTMOD = {"support.html": "2026-10-21", "privacy.html": "2026-10-21",
-                "binder.html": "2026-11-06", "binder/source.html": "2026-11-06"}
+                "binder.html": "2026-12-08", "binder/source.html": "2026-11-06"}
 
 def qbank_subs(body):
     """Fill the %%qb_*%% tokens of the Binder pages from site.json `qbank` (checkout links stay disabled until set)."""
-    q = site["qbank"]; b = q["bundle"]
+    q = site["qbank"]; m = q["monthly"]
     def btn(url, label, slug, cls="btn"):
         if not url:
             return f'<a class="{cls} off" aria-disabled="true" role="link" tabindex="-1">Available soon</a>'
@@ -629,11 +629,14 @@ def qbank_subs(body):
         else:
             link = f'{html.escape(r["file"])} (upload pending)'
         rel.append(f'<li><b>Binder {html.escape(r["version"])}</b>, {html.escape(r["date"])}: {link}, {size}<br><span class="mono meta">SHA-256 {r["sha256"]}</span></li>')
-    subs = {"qb_buy": btn(q["checkout_url"], f'Buy now, {q["price"]}', "qbank"),
-            "qb_buy_hero": '<p class="reveal">' + btn(q["checkout_url"], f'Buy now, {q["price"]}', "qbank") + ' <a class="btn ghost" href="#how-to-open">How to open</a></p>',
-            "qb_bundle_buy": btn(b["checkout_url"], f'Buy now, {b["price"]}', "qbank-complete-mcat", "btn ghost"),
-            "qb_price": q["price"], "qb_version": q["version"], **QD.tokens(q), **QS.tokens(),
-            "qb_bundle_name": b["name"], "qb_bundle_price": b["price"], "qb_bundle_list": f'${b["list_usd"]}',
+    trial = 'Start free trial, {}'
+    subs = {"qb_buy": btn(q["checkout_url"], trial.format(q["price"]), "qbank"),
+            "qb_buy_monthly": btn(m["checkout_url"], trial.format(m["price"]), "qbank-monthly", "btn ghost"),
+            "qb_buy_hero": '<p class="reveal">' + btn(q["checkout_url"], trial.format(q["price"]), "qbank")
+                           + ' ' + btn(m["checkout_url"], trial.format(m["price"]), "qbank-monthly", "btn ghost") + '</p>',
+            "qb_price": q["price"], "qb_price_monthly": m["price"],
+            "qb_save_pct": f'{round(100 * (1 - q["price_usd"] / (12 * m["price_usd"])))}%',
+            "qb_version": q["version"], **QD.tokens(q), **QS.tokens(),
             "qb_releases": "<ul>" + "".join(rel) + "</ul>"}
     for k, v in subs.items():
         body = body.replace(f"%%{k}%%", v)

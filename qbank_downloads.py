@@ -41,4 +41,5 @@ def thanks_files(q):
 
 def tokens(q):
     return {"qb_dl_requirements": requirements(q), "qb_dl_buybox": buybox_items(q),
-            "qb_how_to_open": how_to_open(q), "qb_thanks_files": thanks_files(q)}
+            "qb_how_to_open": how_to_open(q), "qb_thanks_files": thanks_files(q),
+            "qb_trial_days": str(q["trial_days"]), "qb_web_app": html.escape(q["web_app_url"])}
