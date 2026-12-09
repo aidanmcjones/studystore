@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 _cache = {}
-_PAT = re.compile(r"(?<![\w-])assets/[\w./%-]+?\.(?:css|js|png|jpe?g|webp|svg|gif|ico)(?![\w?.-])(?!</code>)")
+_PAT = re.compile(r"(?<![\w-])assets/[\w./%-]+?\.(?:css|js|png|jpe?g|webp|webm|svg|gif|ico)(?![\w?.-])(?!</code>)")
 
 def _hash(rel):
     if rel not in _cache:

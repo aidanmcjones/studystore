@@ -1898,6 +1898,10 @@
     },
     "trial_days": 14,
     "web_app_url": "https://app.studystore.co/",
+    "download_latest": {
+      "mac": "https://app.studystore.co/api/update/latest/mac",
+      "win": "https://app.studystore.co/api/update/latest/win"
+    },
     "version": "1.0.8",
     "checkout_url": "https://buy.polar.sh/polar_cl_vSESFc3f4tkZHgAvG2Sjc19At03najuZN2u8b1VJIoT",
     "source_base": "https://source.studystore.co/binder",
