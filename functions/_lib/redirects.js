@@ -4,6 +4,8 @@ export const REDIRECTS = {
  "/products/aa-enzymes": "/products/1a-amino-acids-proteins",
  "/qbank": "/binder",
  "/qbank/source": "/binder/source",
+ "/rangecheck-privacy": "/",
+ "/rangecheck-support": "/",
  "/notes/cannon-bard-vs-schachter-singer-two-factor-theory": "/notes/schachter-singer-two-factor-theory-vs-cannon-bard",
  "/notes/how-to-calculate-map-units-from-recombination-frequency": "/notes/recombination-frequency-gene-mapping-map-units",
  "/notes/recombination-frequency-vs-map-distance-50-percent-limit": "/notes/recombination-frequency-gene-mapping-map-units",
