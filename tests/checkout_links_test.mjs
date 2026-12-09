@@ -38,7 +38,6 @@ for (const p of items) {
 
 // every built page (home, catalog, notes, practice, tools, products): each Polar Buy link matches its item
 // and price, and a page that sells never says checkout is not open (review H1)
-const RANGECHECK_PRO = "https://buy.polar.sh/polar_cl_sUpu5djOZXY5cYCkVrcttt5nnwWt3TriORkj84XGdq4";
 const qb = site.qbank; // Binder and its bundle sell from /binder, not a products/ page
 const qbItems = [{ slug: "qbank", price: qb.price, checkout_url: qb.checkout_url }, { slug: "qbank-complete-mcat", price: qb.bundle.price, checkout_url: qb.bundle.checkout_url }];
 const bySlug = Object.fromEntries([...items, ...qbItems].map((p) => [p.slug, p]));
@@ -51,10 +50,7 @@ for (const f of allPages(".")) {
   const h = readFileSync(join(ROOT, f), "utf8");
   pagesScanned++;
   const links = [...h.matchAll(/<a [^>]*href="(https:\/\/buy\.polar\.sh\/[^"]+)"[^>]*data-slug="([^"]+)"[^>]*>Buy (?:now|the [0-9A-Z]{2,3} pack|the bundle), (\$\d+)<\/a>/g)];
-  // The RangeCheck Pro link (not a StudyStore pack) is allowed only on the RangeCheck support page.
-  const rcPro = (h.match(new RegExp(RANGECHECK_PRO.replace(/[.]/g, "\\."), "g")) || []).length;
-  ok(rcPro === 0 || f.endsWith("rangecheck-support.html"), `${f}: RangeCheck Pro link only on rangecheck-support`);
-  const raw = (h.match(/buy\.polar\.sh/g) || []).length - rcPro;
+  const raw = (h.match(/buy\.polar\.sh/g) || []).length;
   ok(links.length === raw, `${f}: every Polar link is a well-formed Buy link`);
   for (const [, href, slug, price] of links) {
     const p = bySlug[slug];

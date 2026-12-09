@@ -1,12 +1,8 @@
 // POST /api/subscribe : same-origin side of the free sampler opt-in (waitlist.py box, assets/js/waitlist.js).
 //
-// Double opt-in lives in the income-brain Worker (marketing/SPEC-shared.md section 2, list studystore-mcat).
-// The browser posts the brain contract straight to the brain; this function is the path for
-//   (a) no-JS form posts (application/x-www-form-urlencoded), and
-//   (b) the JS fallback when the brain could not be reached or is not live yet.
-// It forwards the same contract to the brain server side. A 202 from the brain means a confirm email is on
-// its way. If the brain is unreachable, times out, or answers anything but 202 or a bad_email 400 (for example
-// 501 before the email-kit ships, 429 or another 400), the address is kept in D1 `subscribers` as unconfirmed.
+// Contract-shaped submissions (waitlist.py box, assets/js/waitlist.js) are stored in D1 `subscribers` as
+// unconfirmed. Nothing is forwarded to any other service. This path serves both the JS form and no-JS form posts
+// (application/x-www-form-urlencoded).
 // The status records which consent text the visitor saw (no new column): 'pending' rows saw CONSENT_TEXTS[0];
 // 'pending_legacy' rows saw LEGACY_CONSENT_TEXT (old box, cached pages); old 'active' rows saw the legacy text
 // and signed up single opt-in. Unconfirmed rows get exactly one confirm email later through ops/reconfirm_subscribers.py in the
@@ -17,10 +13,7 @@
 // without a confirm click, and a stranger posting an address can never undo that address's unsubscribe
 // (unsubscribed rows only ever move to an unconfirmed status). The re-confirmation pass covers both.
 //
-// Rate limits: the brain limits per cf-connecting-ip, and a subrequest from this function arrives with
-// Cloudflare's egress IP (the brain ignores X-Forwarded-For), so a brain 429 here is not the visitor's fault:
-// the address is kept pending instead. This path has its own per-visitor limit (overLimit, real
-// CF-Connecting-IP, 5 a minute and 20 a day). The brain fetch times out after 5 s and then falls back too.
+// Rate limits: overLimit, real CF-Connecting-IP, 5 a minute and 20 a day per visitor.
 //
 // Stores only what the visitor submits; never IPs, user agents or cookies; never reveals whether an address
 // is already known: every accepted request gets the same answer.
@@ -28,8 +21,7 @@ import { empty, json, overLimit } from "../_lib/owner.js";
 import { normalizePage } from "./report.js";
 
 export const MAX_BODY = 2048;
-export const PER_MIN = 5, PER_DAY = 20, FORWARD_TIMEOUT_MS = 5000;
-export const BRAIN_SUBSCRIBE_URL = "https://income-brain.premed-toolkit.workers.dev/api/subscribe";
+export const PER_MIN = 5, PER_DAY = 20;
 export const LIST_ID = "studystore-mcat";
 // Consent texts this site has shown. The first is the current box (waitlist.py CONSENT_TEXT, verbatim).
 export const CONSENT_TEXTS = [
@@ -60,7 +52,7 @@ export function normalizeSourceUrl(s) {
   } catch (e) { return SITE_ORIGIN + "/"; }
 }
 
-// A body in the brain contract shape (has list_id or consent_text or a utm object)?
+// A body in the contract shape (has list_id or consent_text or a utm object)?
 export const isContract = (b) => !!b && typeof b === "object" && ("list_id" in b || "consent_text" in b || (b.utm && typeof b.utm === "object"));
 
 export function validate(b) {
@@ -84,27 +76,6 @@ export function validate(b) {
   return { email, exam_month, source_page, utm_source: utm(b.utm_source), utm_campaign: utm(b.utm_campaign) };
 }
 
-// Forward one validated contract body to the brain. Returns "ok" | "bad_email" | "unavailable".
-// Only a 400 whose error code is bad_email is the visitor's mistake; any other 400 (unknown list, consent,
-// turnstile), a 429 (shared egress IP), a 5xx, a 501 before the email kit ships, a timeout or a network error
-// means "keep it pending and confirm later".
-export async function forward(v, env, fetcher = fetch) {
-  const url = (env && env.BRAIN_SUBSCRIBE_URL) || BRAIN_SUBSCRIBE_URL;
-  const headers = { "Content-Type": "application/json", "Origin": SITE_ORIGIN, "User-Agent": "studystore-pages-subscribe/1" };
-  try {
-    const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(FORWARD_TIMEOUT_MS) : undefined;
-    const r = await fetcher(url, { method: "POST", headers, signal, body: JSON.stringify({ email: v.email, list_id: v.list_id,
-      consent_text: v.consent_text, source_url: v.source_url, utm: v.utm, website: "" }) });
-    if (r.status === 202 || r.status === 200) return "ok";
-    if (r.status === 400) {
-      let code = "";
-      try { const j = await r.json(); code = (j && j.error && (j.error.code || j.error)) || ""; } catch (e) {}
-      return code === "bad_email" ? "bad_email" : "unavailable";
-    }
-    return "unavailable";
-  } catch (e) { return "unavailable"; }
-}
-
 const PAGE = (title, msg, status = 200) => new Response(
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>${title} | StudyStore</title><link rel="stylesheet" href="/assets/style.css"></head>
@@ -119,7 +90,7 @@ const MSG = {
   bad: ["Please check your email address", "That address did not look right. Go back and try again."],
 };
 
-export async function onRequestPost({ request, env }, fetcher) {
+export async function onRequestPost({ request, env }) {
   const ctype = (request.headers.get("Content-Type") || "").toLowerCase();
   const isForm = ctype.startsWith("application/x-www-form-urlencoded");
   const answer = (kind) => {
@@ -155,9 +126,7 @@ export async function onRequestPost({ request, env }, fetcher) {
   const ts = Math.floor(Date.now() / 1000);
 
   if (v.contract) {
-    const res = await forward(v, env, fetcher || fetch);
-    if (res === "ok" || res === "bad_email") return answer(res);
-    // Brain unavailable: keep the address pending (never emailed until the one confirm email).
+    // Keep the address pending (never emailed until the one confirm email).
     const page = new URL(v.source_url).pathname;
     const ins = await env.DB.prepare(
       "INSERT OR IGNORE INTO subscribers (ts, email, exam_month, source_page, utm_source, utm_campaign, status, unsub_token) VALUES (?,?,?,?,?,?,'pending',?)")

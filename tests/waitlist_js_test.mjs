@@ -8,12 +8,12 @@ let pass = 0, fail = 0;
 const ok = (cond, name) => { if (cond) pass++; else { fail++; console.log("FAIL:", name); } };
 const root = new URL("../", import.meta.url);
 const CONSENT = "Email me free MCAT notes, practice sets and new packs from StudyStore. Double opt-in, unsubscribe in one click.";
-const BRAIN = "https://income-brain.premed-toolkit.workers.dev/api/subscribe";
+const EP = "/api/subscribe";
 
 // ---- the built box (home page): contract fields, verbatim consent, honeypot, privacy, no-JS action
 const home = readFileSync(new URL("index.html", root), "utf8");
 const box = home.slice(home.indexOf('<section class="waitlist"'), home.indexOf("</section>", home.indexOf('<section class="waitlist"')));
-ok(box.includes(`data-endpoint="${BRAIN}"`), "form posts to the brain endpoint with JS");
+ok(box.includes(`data-endpoint="${EP}"`), "form posts to the same-origin endpoint with JS");
 ok(/<form class="wlform" method="post" action="\/api\/subscribe"/.test(box), "no-JS fallback posts same-origin");
 ok(box.includes('name="list_id" value="studystore-mcat"'), "list_id studystore-mcat");
 ok(box.includes(`name="consent_text" value="${CONSENT}"`), "consent_text field is the verbatim text");
@@ -34,7 +34,7 @@ function make(search = "?utm_source=reddit&utm_medium=post&utm_campaign=c-1&x=<b
   const btn = { disabled: false };
   const h = { textContent: "Check your email" }, msg = { textContent: "We sent a link" };
   const done = { hidden: true, focus() { this.focused = true; }, querySelector: (s) => (s === ".wldone-h" ? h : msg) };
-  const form = { hidden: false, attrs: { "data-endpoint": BRAIN }, listeners: {},
+  const form = { hidden: false, attrs: { "data-endpoint": EP }, listeners: {},
     getAttribute(k) { return this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; },
     addEventListener(t, f) { this.listeners[t] = f; },
     closest: () => ({ querySelector: () => done }),
@@ -65,7 +65,7 @@ ok(t.inputs.source_url.value === "https://www.studystore.co/notes/x.html", "sour
 ok(t.inputs.utm_source.value === "reddit" && t.inputs.utm_medium.value === "post" && t.inputs.utm_campaign.value === "c-1", "utm filled from the URL");
 await t.submit(" Student@Example.com ");
 const b = t.calls[0] && t.calls[0].body;
-ok(t.calls.length === 1 && t.calls[0].url === BRAIN && t.calls[0].init.method === "POST", "202 path: one POST to the brain");
+ok(t.calls.length === 1 && t.calls[0].url === EP && t.calls[0].init.method === "POST", "202 path: one POST to /api/subscribe");
 ok(t.calls[0].init.headers["Content-Type"] === "application/json" && t.calls[0].init.credentials === "omit", "JSON, no credentials");
 ok(b && Object.keys(b).sort().join() === "consent_text,email,list_id,source_url,utm,website", "body has exactly the contract fields");
 ok(b.email === "Student@Example.com" && b.list_id === "studystore-mcat" && b.consent_text === CONSENT && b.website === "", "body values");
@@ -74,29 +74,21 @@ ok(t.form.hidden && !t.done.hidden && t.h.textContent === "Check your email", "c
 ok(t.tracked.join() === "subscribe", "anonymous subscribe event, once");
 ok(!JSON.stringify(t.tracked).includes("@"), "email never sent to analytics");
 
-t = make(); t.set((u) => (u === BRAIN ? { status: 501, body: { error: { code: "not_implemented" } } } : { status: 202, body: { ok: true, status: "pending" } }));
+t = make(); t.set(() => ({ status: 202, body: { ok: true, status: "pending" } }));
 await t.submit("a@b.co");
-ok(t.calls.length === 2 && t.calls[1].url === "/api/subscribe" && JSON.stringify(t.calls[1].body) === JSON.stringify(t.calls[0].body), "brain 501: same body retried same-origin");
+ok(t.calls.length === 1 && t.calls[0].url === EP, "pending: one POST, no other endpoint");
 ok(!t.done.hidden && t.h.textContent === "You are on the list" && /email you a link to confirm/.test(t.msg.textContent), "pending message is honest about the later confirm email");
-
-t = make(); t.set((u) => (u === BRAIN ? "throw" : { status: 202, body: { ok: true, status: "check_email" } }));
-await t.submit("a@b.co");
-ok(t.calls.length === 2 && !t.done.hidden && t.h.textContent === "Check your email", "brain unreachable: same-origin forward, check-your-email");
 
 t = make(); t.set(() => ({ status: 400, body: { error: { code: "bad_email" } } }));
 await t.submit("a@b.co");
-ok(t.calls.length === 1 && t.done.hidden && /does not look right/.test(t.status.textContent) && t.inputs.email.attrs["aria-invalid"] === "true", "brain 400 bad_email: inline error, no fallback");
-t = make(); t.set((u) => (u === BRAIN ? { status: 400, body: { error: { code: "turnstile_required" } } } : { status: 202, body: { ok: true, status: "pending" } }));
-await t.submit("a@b.co");
-ok(t.calls.length === 2 && t.calls[1].url === "/api/subscribe" && !t.done.hidden, "brain 400 for another reason: same-origin fallback, not a bad-email error");
-
+ok(t.calls.length === 1 && t.done.hidden && /does not look right/.test(t.status.textContent) && t.inputs.email.attrs["aria-invalid"] === "true", "400 bad_email: inline error");
 t = make(); t.set(() => ({ status: 429, body: {} }));
 await t.submit("a@b.co");
 ok(t.calls.length === 1 && /Too many tries/.test(t.status.textContent) && !t.btn.disabled, "429: rate-limit message, button re-enabled");
 
 t = make(); t.set(() => "throw");
 await t.submit("a@b.co");
-ok(t.calls.length === 2 && t.done.hidden && /Could not reach the server/.test(t.status.textContent) && !t.btn.disabled, "both endpoints down: error, button re-enabled");
+ok(t.calls.length === 1 && t.done.hidden && /Could not reach the server/.test(t.status.textContent) && !t.btn.disabled, "endpoint down: error, button re-enabled");
 
 t = make(); await t.submit("not-an-email");
 ok(t.calls.length === 0 && /does not look right/.test(t.status.textContent), "client-side email check, nothing sent");

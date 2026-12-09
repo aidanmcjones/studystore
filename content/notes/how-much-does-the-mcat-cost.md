@@ -8,7 +8,7 @@ published: 2026-11-09
 related: mcat-registration-2027-dates-fees-deadlines, how-long-to-study-for-the-mcat, mcat-study-schedule-weekly-plan
 ---
 
-**Short answer:** The cost of the MCAT is the AAMC exam fee plus whatever you add around it: change fees if your date moves, an international fee if you test abroad, and study materials. The exam fee is set by the AAMC and is public; the study-materials part is your choice and varies widely. This page lists every category so you can see where the money goes. For the current exact figures, use the AAMC fee page and the free [MCAT cost calculator](https://premedtoolkit.com/calculators/mcat-cost/), which adds them up for your situation. This is general information, not financial advice.
+**Short answer:** The cost of the MCAT is the AAMC exam fee plus whatever you add around it: change fees if your date moves, an international fee if you test abroad, and study materials. The exam fee is set by the AAMC and is public; the study-materials part is your choice and varies widely. This page lists every category so you can see where the money goes. For the current exact figures, use the AAMC fee page, and add them up for your situation. This is general information, not financial advice.
 
 ## The costs, in one list
 
@@ -48,10 +48,9 @@ A longer study period lowers the risk of a retake, which is its own expense, but
 
 ## A simple way to build your budget
 
-1. Open the [MCAT cost calculator](https://premedtoolkit.com/calculators/mcat-cost/) and enter your situation.
-2. Check the AAMC fee page for your test year to confirm the fees.
-3. Write down your 60-day and 30-day dates the day you register, since those decide what a date change would cost.
-4. List the study materials you already own before buying more.
+1. Check the AAMC fee page for your test year to confirm the fees.
+2. Write down your 60-day and 30-day dates the day you register, since those decide what a date change would cost.
+3. List the study materials you already own before buying more.
 
 ## One-minute recap
 
@@ -74,4 +73,3 @@ A: Study materials: books, question banks, flashcards and practice exams vary by
 
 - AAMC, MCAT Scheduling Fees: https://students-residents.aamc.org/register-mcat-exam/mcat-scheduling-fees
 - AAMC, Register for the MCAT Exam: https://students-residents.aamc.org/register-mcat-exam/register-mcat-exam
-- Premed Toolkit, MCAT cost calculator: https://premedtoolkit.com/calculators/mcat-cost/

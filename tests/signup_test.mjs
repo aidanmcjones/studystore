@@ -1,7 +1,7 @@
-// The sampler opt-in block must be on the home page and every note page, and post the brain contract.
+// The sampler opt-in block must be on the home page and every note page, and post the contract.
 // Run after `python3 build.py`: node tests/signup_test.mjs
 import { readFileSync, readdirSync } from "node:fs";
-import { CONSENT_TEXTS, LIST_ID, BRAIN_SUBSCRIBE_URL } from "../functions/api/subscribe.js";
+import { CONSENT_TEXTS, LIST_ID } from "../functions/api/subscribe.js";
 
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) pass++; else { fail++; console.log("FAIL:", n); } };
@@ -19,7 +19,7 @@ function check(name, h, offer = false) {
   const b = m[0];
   if (!offer) ok(b.includes(HEAD), name + ": headline");
   ok(b.includes(`name="list_id" value="${LIST_ID}"`), name + ": list id");
-  ok(b.includes(`data-endpoint="${BRAIN_SUBSCRIBE_URL}"`), name + ": brain endpoint");
+  ok(b.includes(`data-endpoint="/api/subscribe"`), name + ": same-origin endpoint");
   ok(b.includes(`name="consent_text" value="${esc(CONSENT_TEXTS[0])}"`), name + ": consent text is allowlisted");
   ok(/type="email"[^>]*required|required[^>]*type="email"/.test(b), name + ": email input");
   ok(/name="website"/.test(b), name + ": honeypot");
