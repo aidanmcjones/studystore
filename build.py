@@ -612,7 +612,7 @@ practice_build.build_all(emit, ROOT, PRACTICE, PRACTICE_CATS, {n["slug"]: n for 
 # ---------- regular pages ----------
 # Pages whose own "last updated" date differs from site.json `updated` (sitemap lastmod must match the page).
 PAGE_LASTMOD = {"support.html": "2026-10-21", "privacy.html": "2026-10-21",
-                "binder.html": "2026-12-08", "binder/source.html": "2026-11-06"}
+                "binder.html": "2026-12-08", "binder/source.html": "2026-12-08"}
 
 def qbank_subs(body):
     """Fill the %%qb_*%% tokens of the Binder pages from site.json `qbank` (checkout links stay disabled until set)."""
