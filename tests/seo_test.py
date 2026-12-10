@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = ("templates/", "admin/", ".deploy/", "node_modules/", "assets/")
+SKIP = ("templates/", "admin/", ".deploy/", "node_modules/", "assets/", ".claude/", ".git/")
 BANNED = ("aggregateRating", "\"review\"", "\"Review\"", "ratingValue", "reviewCount")
 errs, n_pages = [], 0
 counts = {}
