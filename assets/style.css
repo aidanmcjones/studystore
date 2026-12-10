@@ -791,8 +791,8 @@ section.hero.offerhero{min-height:0;padding:clamp(28px,5vw,72px) 0 clamp(40px,6v
 @media(max-width:700px){.offerbar:not([hidden]){width:100%;max-width:100vw;box-sizing:border-box}.offerbar .btn{max-width:55%;white-space:normal;text-align:center}}
 
 /* Binder hero, phone block and download list (binder_hero.py), shared by home, /binder and thanks so they match.
-   Always dark with white text and one accent, whatever the site theme. Video: Coverr "Arctic Tundra Aerial at Twilight",
-   re-graded and looped (assets/video/binder-hero*); binder.js adds it only when motion and bandwidth allow. */
+   Always dark with white text and one accent, whatever the site theme. Video: original procedural render of flashcards
+   in a learning network (assets/video/binder-hero*, tools/binder_hero_video); binder.js adds it only when motion and bandwidth allow. */
 .binderhero,.binderphone{--bh-ink:#fff;--bh-soft:rgba(255,255,255,.78);--bh-dim:rgba(255,255,255,.6);--bh-bg:#05080b;color:var(--bh-ink);background:var(--bh-bg)}
 .binderhero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:min(88svh,880px);padding:clamp(120px,18vh,200px) 0 clamp(56px,9vh,104px)}
 .bh-media{position:absolute;inset:0;z-index:-2}

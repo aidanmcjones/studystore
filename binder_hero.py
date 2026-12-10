@@ -3,7 +3,8 @@
 One component so the three pages match: same type scale, button, spacing and colors (CSS block `.binderhero` in
 assets/style.css). The background video has no <source> in the HTML: assets/js/binder.js injects it, and only when
 the visitor allows motion, is not on Save-Data and has a screen at least 700px wide. Everyone else gets the poster.
-Video: Coverr "Arctic Tundra Aerial at Twilight", re-graded and looped (assets/video, see the PR for the licence note).
+Video: original procedural render (flashcards linked by a learning network, seamless 12 s loop), made by
+tools/binder_hero_video/build.sh from scene.html. No stock footage, so no third-party licence.
 """
 import html
 

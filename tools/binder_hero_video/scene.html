@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Binder hero scene</title>
+<style>html,body{margin:0;background:#05080b;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+/* Binder hero background: an original, procedurally drawn loop (no stock footage).
+   A slowly orbiting 3D constellation of "neural" nodes links floating flashcards. Signal pulses travel the links;
+   when one reaches a card the card lights up and flips (a recall). Every motion is periodic in phase = frame / FRAMES
+   with whole-number cycles, so frame FRAMES equals frame 0 and the video loops without a seam.
+   render.mjs calls window.renderFrame(i) for each frame and screenshots the canvas. */
+const W = +(new URLSearchParams(location.search).get("w") || 1920), H = Math.round(W * 9 / 16);
+const FRAMES = 288; // 12 s at 24 fps
+const cv = document.getElementById("c"); cv.width = W; cv.height = H;
+const g = cv.getContext("2d");
+const TAU = Math.PI * 2;
+const S = W / 1920; // scale everything off a 1920 design
+const bw = W / 2, bh = H / 2, bw2 = W / 8, bh2 = H / 8;
+const bc = Object.assign(document.createElement("canvas"), { width: bw, height: bh }), bloom = bc.getContext("2d");
+const bc2 = Object.assign(document.createElement("canvas"), { width: bw2, height: bh2 }), bloom2 = bc2.getContext("2d");
+
+// Seeded PRNG so every render is identical.
+let seed = 20261209;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const rr = (a, b) => a + (b - a) * rnd();
+
+const TEAL = [56, 224, 208], VIOLET = [139, 123, 255], ACID = [255, 210, 63], ICE = [190, 225, 255];
+const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+// World: x right, y down, z into the screen. The scene centre sits right of and above the frame centre,
+// because the page overlay darkens the left and the bottom.
+const CX = 0.6 * W, CY = 0.42 * H, FOV = 1100 * S;
+
+// Nodes
+const nodes = [];
+for (let i = 0; i < 95; i++) {
+  const r = Math.pow(rnd(), 0.7);
+  const th = rr(0, TAU), ph = rr(-1, 1);
+  nodes.push({
+    x: Math.cos(th) * r * 1150 * S + 120 * S, y: ph * r * 560 * S, z: Math.sin(th) * r * 700 * S,
+    a: rr(0, TAU), f: 1 + Math.floor(rnd() * 2), amp: rr(10, 34) * S, size: rr(1.2, 2.8),
+    col: rnd() < 0.55 ? TEAL : (rnd() < 0.8 ? VIOLET : ICE)
+  });
+}
+
+// Cards: anchored in the same space, a little larger toward the right and centre.
+const cards = [];
+const cardSpots = [
+  [-520, -120, -150], [-260, 210, 160], [40, -260, 40], [300, 120, -220], [560, -170, 120], [760, 230, -40],
+  [180, 300, 380], [-60, 60, -420], [880, -40, 330], [420, -360, -380], [-380, -330, 300], [1100, 120, -300],
+  [-780, 200, -260], [640, 420, 260]
+];
+cardSpots.forEach((p, i) => {
+  cards.push({
+    x: p[0] * S, y: p[1] * S, z: p[2] * S, w: rr(210, 260) * S, h: rr(140, 165) * S,
+    yaw: rr(-0.55, 0.55), roll: rr(-0.12, 0.12), a: rr(0, TAU), amp: rr(14, 30) * S,
+    lines: 2 + Math.floor(rnd() * 3), lineW: [rr(0.45, 0.85), rr(0.35, 0.8), rr(0.3, 0.7), rr(0.25, 0.6)],
+    flipAt: (i * 0.37 + 0.11) % 1, // phase of this card's recall
+    accent: i % 4 === 1 // a few cards recall in the accent yellow, the rest in teal
+  });
+});
+
+// Links: each node to its nearest neighbours; each card to its two nearest nodes.
+const d2 = (a, b) => (a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2;
+const links = [];
+nodes.forEach((n, i) => {
+  nodes.map((m, j) => [j, d2(n, m)]).filter(([j]) => j > i).sort((p, q) => p[1] - q[1]).slice(0, 2)
+    .forEach(([j, d]) => { if (d < (420 * S) ** 2) links.push({ a: n, b: nodes[j], card: null }); });
+});
+cards.forEach(c => {
+  nodes.map(n => [n, d2(c, n)]).sort((p, q) => p[1] - q[1]).slice(0, 3)
+    .forEach(([n]) => links.push({ a: n, b: c, card: c }));
+});
+// Pulses: travel a link once per cycle; card links time their arrival to the card's recall.
+const pulses = [];
+links.forEach((l, i) => {
+  if (l.card) pulses.push({ l, cyc: 1, off: (l.card.flipAt - 0.18 + 1) % 1, dur: 0.18, col: l.card.accent ? ACID : TEAL });
+  else if (rnd() < 0.42) pulses.push({ l, cyc: 1 + Math.floor(rnd() * 2), off: rnd(), dur: rr(0.12, 0.22), col: rnd() < 0.7 ? TEAL : VIOLET });
+});
+
+// Dust
+const dust = [];
+for (let i = 0; i < 160; i++) dust.push({ x: rr(-1500, 1500) * S, y: rr(-800, 800) * S, z: rr(-900, 900) * S, a: rr(0, TAU), r: rr(20, 60) * S, s: rr(0.4, 1.3) });
+
+function camera(ph) {
+  const yaw = 0.32 * Math.sin(TAU * ph), pitch = 0.08 * Math.sin(TAU * ph * 2 + 0.6) - 0.05;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  return p => {
+    let x = p.x * cy - p.z * sy, z = p.x * sy + p.z * cy, y = p.y;
+    const y2 = y * cp - z * sp; z = y * sp + z * cp; y = y2;
+    z += 1500 * S;
+    const k = FOV / z;
+    return { x: CX + x * k, y: CY + y * k, k, z };
+  };
+}
+const smooth = t => t * t * (3 - 2 * t);
+// 0..1 bump for a cyclic phase centred on c with half-width w.
+function bump(ph, c, w) { let d = Math.abs(((ph - c) % 1 + 1.5) % 1 - 0.5); return d >= w ? 0 : smooth(1 - d / w); }
+
+function nodePos(n, ph) {
+  return { x: n.x + Math.sin(TAU * ph * n.f + n.a) * n.amp, y: n.y + Math.cos(TAU * ph * n.f + n.a * 1.3) * n.amp * 0.8, z: n.z + Math.sin(TAU * ph + n.a * 0.7) * n.amp };
+}
+function cardPos(c, ph) { return { x: c.x, y: c.y + Math.sin(TAU * ph + c.a) * c.amp, z: c.z + Math.cos(TAU * ph + c.a) * c.amp * 0.6 }; }
+const posOf = (o, ph) => (o.w ? cardPos(o, ph) : nodePos(o, ph));
+
+function glowDot(x, y, r, col, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, rgba(col, a)); gr.addColorStop(0.35, rgba(col, a * 0.35)); gr.addColorStop(1, rgba(col, 0));
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+}
+function rrect(pts, r) { // rounded quad through projected corners (corners are already in order)
+  g.beginPath();
+  for (let i = 0; i < 4; i++) {
+    const p = pts[i], n = pts[(i + 1) % 4], q = pts[(i + 3) % 4];
+    const t1 = r / Math.hypot(p.x - q.x, p.y - q.y), t2 = r / Math.hypot(n.x - p.x, n.y - p.y);
+    const s = { x: p.x + (q.x - p.x) * t1, y: p.y + (q.y - p.y) * t1 }, e = { x: p.x + (n.x - p.x) * t2, y: p.y + (n.y - p.y) * t2 };
+    i ? g.lineTo(s.x, s.y) : g.moveTo(s.x, s.y); g.quadraticCurveTo(p.x, p.y, e.x, e.y);
+  }
+  g.closePath();
+}
+
+function drawCard(c, ph, P) {
+  const p = cardPos(c, ph);
+  const rec = bump(ph, c.flipAt, 0.11); // recall glow
+  // Flip: one full turn about the card's vertical axis, eased, centred on the recall. Whole turn = seamless.
+  let t = ((ph - c.flipAt + 0.09) % 1 + 1) % 1; t = t < 0.18 ? smooth(t / 0.18) : 1;
+  const yaw = c.yaw + 0.18 * Math.sin(TAU * ph + c.a) + TAU * t;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cr = Math.cos(c.roll), sr = Math.sin(c.roll);
+  const L = (u, v) => { // card-local (u,v) in px -> world -> screen
+    const x0 = u * cr - v * sr, y0 = u * sr + v * cr;
+    return P({ x: p.x + x0 * cy, y: p.y + y0, z: p.z + x0 * sy });
+  };
+  const hw = c.w / 2, hh = c.h / 2;
+  const pts = [L(-hw, -hh), L(hw, -hh), L(hw, hh), L(-hw, hh)];
+  const k = pts[0].k, depth = Math.min(1, Math.max(0.25, (k / (FOV / (1500 * S)) - 0.55) * 1.3));
+  const face = Math.abs(cy); // edge-on cards fade
+  const col = c.accent ? ACID : TEAL;
+  const base = 0.1 + 0.06 * depth;
+  // Glow behind on recall
+  if (rec > 0) { const m = L(0, 0); glowDot(m.x, m.y, c.w * k * 1.25, col, 0.22 * rec * depth); }
+  rrect(pts, 14 * S * k);
+  const grd = g.createLinearGradient(pts[0].x, pts[0].y, pts[2].x, pts[2].y);
+  grd.addColorStop(0, rgba(mix([22, 34, 44], col, 0.25 * rec), base + 0.5 * rec * 0.5));
+  grd.addColorStop(1, rgba([10, 16, 22], base * 0.9));
+  g.fillStyle = grd; g.fill();
+  g.lineWidth = Math.max(1, 1.4 * k) * (1 + rec);
+  g.strokeStyle = rgba(mix(ICE, col, 0.4 + 0.6 * rec), (0.3 + 0.2 * depth + 0.55 * rec) * (0.4 + 0.6 * face));
+  g.stroke();
+  // Abstract "text" lines; the back of the card (after half a turn) shows a single answer bar.
+  const back = cy < 0;
+  g.lineCap = "round";
+  if (!back) {
+    for (let i = 0; i < c.lines; i++) {
+      const v = -hh + 34 * S + i * 26 * S, u0 = -hw + 26 * S, u1 = u0 + (c.w - 52 * S) * c.lineW[i];
+      const a = L(u0, v), b = L(u1, v);
+      g.lineWidth = Math.max(1, (i ? 5 : 8) * S * k);
+      g.strokeStyle = rgba(i ? ICE : mix(ICE, col, 0.5), (i ? 0.2 : 0.34) * depth * face + 0.3 * rec);
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    }
+    // the cloze gap: a short bar that lights during recall
+    const v = hh - 32 * S, a = L(-hw + 26 * S, v), b = L(-hw + 26 * S + c.w * 0.32, v);
+    g.lineWidth = Math.max(1, 9 * S * k);
+    g.strokeStyle = rgba(col, (0.1 + 0.75 * rec) * depth * (0.3 + 0.7 * face));
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  } else {
+    const a = L(-hw * 0.5, 0), b = L(hw * 0.5, 0);
+    g.lineWidth = Math.max(1, 10 * S * k);
+    g.strokeStyle = rgba(col, (0.25 + 0.6 * rec) * depth * face);
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  }
+  return L(0, 0);
+}
+
+window.renderFrame = function (i) {
+  const ph = (i % FRAMES) / FRAMES;
+  const P = camera(ph);
+  g.globalCompositeOperation = "source-over";
+  g.fillStyle = "#05080b"; g.fillRect(0, 0, W, H);
+  // Ambient light: two slow nebula glows, plus a breathing one at the focal point.
+  g.globalCompositeOperation = "lighter";
+  glowDot(CX + 260 * S + 60 * S * Math.cos(TAU * ph), CY - 120 * S, 900 * S, [30, 70, 110], 0.33);
+  glowDot(CX - 380 * S, CY + 260 * S + 40 * S * Math.sin(TAU * ph), 780 * S, [60, 40, 120], 0.26);
+  glowDot(CX, CY, 520 * S, [40, 120, 130], 0.08 + 0.04 * Math.sin(TAU * ph * 2));
+
+  // Expanding "learning wave" rings from the focal point, twice per loop.
+  for (let k = 0; k < 2; k++) {
+    const t = (ph * 2 + k * 0.5) % 1;
+    const r = (120 + t * 1300) * S, a = 0.11 * (1 - t) * smooth(Math.min(1, t * 6));
+    g.lineWidth = 2 * S; g.strokeStyle = rgba(TEAL, a);
+    g.beginPath(); g.ellipse(CX, CY, r, r * 0.42, -0.12, 0, TAU); g.stroke();
+  }
+
+  // Dust
+  dust.forEach(d => {
+    const q = P({ x: d.x + Math.cos(TAU * ph + d.a) * d.r, y: d.y + Math.sin(TAU * ph * 2 + d.a) * d.r * 0.5, z: d.z });
+    if (q.z < 100) return;
+    g.fillStyle = rgba(ICE, 0.18 * d.s * Math.min(1, q.k * 1.6));
+    g.beginPath(); g.arc(q.x, q.y, Math.max(0.6, d.s * q.k * 1.4), 0, TAU); g.fill();
+  });
+
+  // Links
+  const sp = new Map();
+  const scr = o => { if (!sp.has(o)) sp.set(o, P(posOf(o, ph))); return sp.get(o); };
+  g.lineCap = "round";
+  links.forEach(l => {
+    const a = scr(l.a), b = scr(l.b);
+    const depth = Math.min(1, (a.k + b.k) * 0.5 * 1.25);
+    const grd = g.createLinearGradient(a.x, a.y, b.x, b.y);
+    const ca = l.a.col || TEAL, cb = l.card ? (l.card.accent ? ACID : TEAL) : (l.b.col || TEAL);
+    const lit = l.card ? bump(ph, l.card.flipAt, 0.1) : 0;
+    grd.addColorStop(0, rgba(ca, 0.2 * depth)); grd.addColorStop(1, rgba(cb, (0.2 + 0.4 * lit) * depth));
+    g.strokeStyle = grd; g.lineWidth = Math.max(0.8, 1.1 * depth * S);
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+  });
+
+  // Pulses
+  pulses.forEach(p => {
+    const t = ((ph * p.cyc - p.off) % 1 + 1) % 1;
+    if (t > p.dur) return;
+    const u = smooth(t / p.dur), a = scr(p.l.a), b = scr(p.l.b);
+    const x = a.x + (b.x - a.x) * u, y = a.y + (b.y - a.y) * u, k = a.k + (b.k - a.k) * u;
+    const fade = Math.sin(Math.PI * t / p.dur);
+    // short comet tail
+    const u2 = Math.max(0, u - 0.18), tx = a.x + (b.x - a.x) * u2, ty = a.y + (b.y - a.y) * u2;
+    const gr = g.createLinearGradient(tx, ty, x, y); gr.addColorStop(0, rgba(p.col, 0)); gr.addColorStop(1, rgba(p.col, 0.7 * fade));
+    g.strokeStyle = gr; g.lineWidth = Math.max(1, 2.4 * k * S); g.beginPath(); g.moveTo(tx, ty); g.lineTo(x, y); g.stroke();
+    glowDot(x, y, 16 * k * S, p.col, 0.75 * fade);
+  });
+
+  // Nodes, depth-sorted with cards so near things overlap far ones
+  const items = nodes.map(n => ({ n, z: scr(n).z })).concat(cards.map(c => ({ c, z: P(cardPos(c, ph)).z })));
+  items.sort((p, q) => q.z - p.z);
+  items.forEach(it => {
+    if (it.n) {
+      const q = scr(it.n), tw = 0.75 + 0.25 * Math.sin(TAU * ph * 3 + it.n.a * 5);
+      const r = it.n.size * q.k * S * 1.6;
+      glowDot(q.x, q.y, r * 7, it.n.col, 0.3 * tw);
+      g.fillStyle = rgba(mix(it.n.col, [255, 255, 255], 0.5), 0.85 * tw * Math.min(1, q.k * 1.3));
+      g.beginPath(); g.arc(q.x, q.y, Math.max(0.8, r), 0, TAU); g.fill();
+    } else {
+      g.globalCompositeOperation = "source-over";
+      drawCard(it.c, ph, P);
+      g.globalCompositeOperation = "lighter";
+    }
+  });
+  // Bloom: a blurred copy added back on top makes the lines and cards glow.
+  bloom.clearRect(0, 0, bw, bh);
+  bloom.filter = `blur(${6 * S}px)`; bloom.drawImage(cv, 0, 0, bw, bh);
+  g.globalCompositeOperation = "lighter";
+  g.globalAlpha = 0.75; g.drawImage(bc, 0, 0, W, H);
+  bloom2.clearRect(0, 0, bw2, bh2);
+  bloom2.filter = `blur(${10 * S}px)`; bloom2.drawImage(bc, 0, 0, bw2, bh2);
+  g.globalAlpha = 0.6; g.drawImage(bc2, 0, 0, W, H);
+  g.globalAlpha = 1;
+  g.globalCompositeOperation = "source-over";
+  // Soft vignette keeps the edges quiet.
+  const v = g.createRadialGradient(CX, CY, 300 * S, CX, CY, 1300 * S);
+  v.addColorStop(0, "rgba(5,8,11,0)"); v.addColorStop(1, "rgba(5,8,11,0.55)");
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+};
+window.renderFrame(0);
+</script></body></html>
