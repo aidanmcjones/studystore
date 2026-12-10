@@ -791,7 +791,7 @@ MERGED_NOTES = {
 def redirect_pairs(site):
     """(old clean path, new clean path) for every retired URL. Each also covers its .html form."""
     pairs = [(f"/products/{old}", f"/products/{new}") for old, new in (site.get("retired_products") or {}).items()]
-    pairs += [("/qbank", "/binder"), ("/qbank/source", "/binder/source")]
+    pairs += [("/qbank", "/binder")]
     pairs += [("/rangecheck-privacy", "/"), ("/rangecheck-support", "/")]  # RangeCheck retired 2026-12-08
     pairs += [(f"/notes/{old}", f"/notes/{new}") for old, new in MERGED_NOTES.items()]
     return pairs
