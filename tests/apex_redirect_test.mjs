@@ -76,6 +76,12 @@ ok(r.nexted === 1 && !r.res.headers.get("x-robots-tag"), "clean www URL is serve
 r = await run("https://www.studystore.co/report.html", "POST");
 ok(r.nexted === 1, "www POST to an .html path is not redirected");
 
+for (const p of ["/binder/source", "/qbank/source"]) {
+  r = await run("https://www.studystore.co" + p);
+  ok(r.res.status === 404 && r.nexted === 0 && r.res.headers.get("cache-control") === "no-store", p + " is a hard 404");
+}
+r = await run("https://www.studystore.co/binder");
+ok(r.res.status === 200 && r.nexted === 1, "/binder still passes through");
 r = await run("https://www.studystore.co/api/x.html");
 ok(r.nexted === 1, "/api/ paths are never rewritten");
 

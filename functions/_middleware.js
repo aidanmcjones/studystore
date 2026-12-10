@@ -32,6 +32,18 @@ export function finalPath(p) {
   return path;
 }
 
+// Removed pages that must answer 404 even if an edge copy of the old page survives (Binder source page, 2026-12-09).
+export const GONE = new Set(["/binder/source", "/qbank/source"]);
+
+async function gone(context, url) {
+  let body = "Not found";
+  try {
+    const nf = await context.env.ASSETS.fetch(new URL("/404", url));
+    if (nf.ok) body = await nf.text();
+  } catch (e) { /* plain-text fallback */ }
+  return new Response(body, { status: 404, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const host = url.hostname;
@@ -42,6 +54,7 @@ export async function onRequest(context) {
     if (host === "studystore.co" || path !== url.pathname) {
       return Response.redirect(CANON + path + url.search, read ? 301 : 308);
     }
+    if (read && GONE.has(path)) return gone(context, url);
     return context.next();
   }
   const res = await context.next();
