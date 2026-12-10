@@ -57,7 +57,7 @@ def build(emit, site, ld_json, breadcrumbs):
     slug = "mcat-anki-decks-anking-miledown-pankow"
     url = f"{base}/compare/{slug}.html"
     title = "AnKing vs MileDown vs Pankow vs StudyStore: MCAT Anki Decks Compared"
-    desc = "Dated, sourced comparison of AnKing, MileDown, Pankow and StudyStore packs: size, price, coverage and where each deck lives."
+    desc = "Pankow's Psych/Soc MCAT Anki deck vs AnKing and MileDown: dated, sourced comparison of size, price, coverage and where each deck lives, plus StudyStore packs."
     rows = []
     for r in d["decks"]:
         size = E(r["size"]) + (" (approximate)" if r.get("approximate") else "")
@@ -97,7 +97,7 @@ def build(emit, site, ld_json, breadcrumbs):
 {{{{waitlist}}}}
 <p class="meta"><a class="reportlink" href="{{{{root}}}}report.html" data-report>Spotted an outdated number? Report a problem or suggest something</a></p>
 </article>"""
-    emit(f"compare/{slug}.html", "AnKing vs MileDown vs Pankow: MCAT Anki Decks Compared | StudyStore", desc, body,
+    emit(f"compare/{slug}.html", "Pankow vs AnKing vs MileDown: MCAT Anki Decks Compared | StudyStore", desc, body,
          head_extra=ld_json(article_ld(base, url, title, desc, day), breadcrumbs(("MCAT comparison guides", f"{base}/compare/index.html"), (title, url))), lastmod=day)
 
     # ---------------- cost ----------------
