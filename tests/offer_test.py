@@ -49,8 +49,8 @@ for f in sorted((ROOT / "content" / "practice").glob("*.md")):
     check(f"The pack has {q} questions with explanations" in h, f"practice {f.stem}: end offer names the pack's {q} questions")
     check("Keep going with the pack for this topic" not in h, f"practice {f.stem}: old end heading still present")
 check(pq > 30, f"practice pages with a count-based end offer ({pq})")
-for f in list((ROOT / "notes").glob("*.html"))[:400]:
-    check("The pack has" not in f.read_text() or "practice?" not in f.read_text(), f"{f.name}: practice heading leaked onto a note")
+for f in (ROOT / "notes").glob("*.html"):
+    check(" practice? The pack has " not in f.read_text(), f"{f.name}: practice heading leaked onto a note")
 check(topic > 100, "topic notes found")
 
 # a/an before "<n>-page" in every built note and practice page
