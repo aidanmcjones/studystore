@@ -30,6 +30,27 @@ for f in sorted((ROOT / "content" / "notes").glob("*.md")):
         topic += 1
         check("Want this topic as a full pack?" in html, f"{f.stem}: topic offer heading")
 check(general >= 9, f"general notes found ({general})")
+
+# practice pages with a topic pack: the end offer names that pack's catalog question count; notes keep the generic end heading
+import json
+cat = json.loads((ROOT / "site.json").read_text())
+sys.path.insert(0, str(ROOT))
+import products_build as PB
+prods = PB.lookup(cat)  # same lookup build.py uses (aliases included)
+pq = 0
+for f in sorted((ROOT / "content" / "practice").glob("*.md")):
+    slug = product(f)
+    q = ((prods.get(slug) or {}).get("contents") or {}).get("questions")
+    built = ROOT / "practice" / (f.stem + ".html")
+    if not q or not built.exists() or 'id="offer-end"' not in built.read_text() or "offergen" in built.read_text():
+        continue
+    pq += 1
+    h = built.read_text()
+    check(f"The pack has {q} questions with explanations" in h, f"practice {f.stem}: end offer names the pack's {q} questions")
+    check("Keep going with the pack for this topic" not in h, f"practice {f.stem}: old end heading still present")
+check(pq > 30, f"practice pages with a count-based end offer ({pq})")
+for f in list((ROOT / "notes").glob("*.html"))[:400]:
+    check("The pack has" not in f.read_text() or "practice?" not in f.read_text(), f"{f.name}: practice heading leaked onto a note")
 check(topic > 100, "topic notes found")
 
 # a/an before "<n>-page" in every built note and practice page

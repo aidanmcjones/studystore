@@ -157,6 +157,9 @@ def offer_block(slug, root, entry, where):
                      f"not the {p['aamc']} sheet.")
             free = ""
         head = "Want this topic as a full pack?" if where == "mid" else "Keep going with the pack for this topic"
+        if where == "end" and entry.startswith("p.") and c.get("questions"):
+            # Practice page, after the free set: name the pack's real question count (catalog data, never a typed number).
+            head = f'Want more {html.escape(p["aamc"])} practice? The pack has {int(c["questions"])} questions with explanations'
         cap = waitlist.capture(root, cap_id, label=label, button=waitlist.CAPTURE_BUTTON, extra_class="ofcap")
         out = (f'<aside class="offerblk" id="offer-{where}" data-offer="{where}" data-entry="{html.escape(entry)}" aria-label="Pack for this topic">'
                f'{img}<div class="ofbody"><p class="eyebrow mono">MCAT {html.escape(p["aamc"])} pack</p><h2 class="ofh">{head}</h2>'
