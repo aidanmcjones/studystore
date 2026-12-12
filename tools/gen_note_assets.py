@@ -2044,5 +2044,37 @@ DIAGRAMS.update({
     "mcat-separation-techniques": sep_flow,
 })
 
+
+def vitamins_panels():
+    # Two panels: fat-soluble (isoprenoid/steroid) vs water-soluble (coenzyme precursors).
+    fig, ax = plt.subplots(figsize=(9, 5.2))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 58)
+    ax.axis("off")
+
+    def box(x, y, w, h, text, fc, ec, fs=9.5, bold=False, color=INK):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", fc=fc, ec=ec, lw=1.5))
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs,
+                fontweight="bold" if bold else "normal", color=color)
+
+    ax.text(0, 58, "MCAT vitamins at a glance", fontsize=12, fontweight="bold", va="top")
+    box(1, 40, 46, 9, "Fat-soluble: A, D, E, K", TEAL, TEAL, fs=11, bold=True, color="white")
+    box(53, 40, 46, 9, "Water-soluble: B group, C", ACC, ACC, fs=11, bold=True, color="white")
+    fat = [("A", "retinal: vision"), ("D", "calcitriol: calcium"), ("E", "antioxidant"), ("K", "gamma-carboxylation")]
+    for i, (v, t) in enumerate(fat):
+        box(1, 31 - i * 8.5, 46, 6.2, f"{v}: {t}", CARD, TEAL, fs=9)
+    wat = [("B1", "TPP: PDH, alpha-KG DH"), ("B2 / B3", "FAD, FMN / NAD+"), ("B5 / B6", "CoA / PLP"),
+           ("B7 / B9 / B12", "biotin / folate / B12"), ("C", "collagen hydroxylation")]
+    for i, (v, t) in enumerate(wat):
+        box(53, 33.5 - i * 7.2, 46, 5.4, f"{v}: {t}", CARD, ACC, fs=8.6)
+    ax.text(24, 1.5, "isoprenoid / steroid skeletons", ha="center", fontsize=9, color=MUTED)
+    ax.text(76, -1.2, "coenzyme precursors, polar", ha="center", fontsize=9, color=MUTED)
+    save(fig, "mcat-vitamins-fat-vs-water-soluble-coenzymes")
+
+
+DIAGRAMS.update({
+    "mcat-vitamins-fat-vs-water-soluble-coenzymes": vitamins_panels,
+})
+
 if __name__ == "__main__":
     main()
