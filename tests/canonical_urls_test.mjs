@@ -107,6 +107,12 @@ for (const u of sm) {
 const { REDIRECTS } = await import("../functions/_lib/redirects.js");
 const fromFile = Object.fromEntries(rules.filter((r) => !r[0].endsWith(".html")).map((r) => [r[0], r[1]]));
 if (JSON.stringify(Object.entries(REDIRECTS).sort()) !== JSON.stringify(Object.entries(fromFile).sort())) err("functions/_lib/redirects.js does not match _redirects (rebuild)");
+// Note and tool slugs requested at the site root (bare relative links resolved without the trailing slash) reach
+// their page; real root pages are never redirected away.
+for (const [src, dst] of [["/acid-base-extraction", "/notes/acid-base-extraction"], ["/pka-trainer", "/tools/pka-trainer"]])
+  if (fromFile[src] !== dst) err(`root slug ${src}: want a 301 to ${dst}, got ${fromFile[src]}`);
+for (const src of ["/binder", "/refund", "/privacy", "/notes", "/tools", "/go", "/index"])
+  if (fromFile[src]) err(`root page ${src} is redirected to ${fromFile[src]}`);
 for (const [src, dst] of Object.entries(fromFile)) {
   for (const host of [BASE, "https://studystore.co"]) for (const v of [host + src, host + src + ".html", host + src + "/"]) {
     const { res, nexted } = await hit(v + "?utm_source=x");
