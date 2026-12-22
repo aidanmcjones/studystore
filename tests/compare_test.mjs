@@ -26,6 +26,12 @@ ok(deckRows.every((r) => r.includes("(approximate)")), "deck sizes marked approx
 ok(deckRows.slice(1).every((r) => r.includes("premiermcatprep.com")), "third-party card counts link their source");
 const cards = site.products.filter((p) => p.status === "available").reduce((s, p) => s + p.contents.cards, 0);
 ok(decks.includes(cards.toLocaleString("en-US") + " cards across"), "StudyStore card count from site.json");
+const pk = data.decks.find((r) => r.name.startsWith("Pankow"));
+const n = (x) => x.toLocaleString("en-US");
+ok(pk.size.includes(n(pk.notes) + " notes") && pk.size.includes("about " + n(pk.cards_approx) + " cards"), "Pankow notes/cards fields match the sourced size text");
+const metaDesc = (decks.match(/<meta name="description" content="([^"]+)"/) || [])[1] || "";
+ok(metaDesc.includes(n(pk.notes) + " notes") && metaDesc.includes(n(pk.cards_approx) + " cards") && metaDesc.length <= 170, "deck page description answers the Pankow size, within 170 chars");
+ok(decks.includes("Its AnkiWeb listing shows " + n(pk.notes) + " notes; one third-party guide counts about " + n(pk.cards_approx) + " cards"), "short version states the Pankow size with attribution");
 ok(cost.includes("Estimate, not advice"), "cost page: YMYL label");
 const tableRows = rows(cost).filter((r) => r.includes('rel="noopener"'));
 ok(tableRows.length === 3 + 7 + data.courses.length, "fee, prep and course rows each carry a source");
