@@ -34,9 +34,9 @@ def table(head, rows, num_cols=(), wide=False, label="Comparison table"):
     return f'<div class="tablewrap" role="region" aria-label="{E(label)}" tabindex="0"><table class="ctable{' wide' if wide else ''}"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
-def article_ld(base, url, title, desc, day):
+def article_ld(base, url, title, desc, day, modified=None):
     return {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
-            "datePublished": day, "dateModified": day, "inLanguage": "en", "mainEntityOfPage": url,
+            "datePublished": day, "dateModified": modified or day, "inLanguage": "en", "mainEntityOfPage": url,
             "author": {"@type": "Organization", "name": "StudyStore", "url": base + "/"},
             "publisher": {"@type": "Organization", "name": "StudyStore", "url": base + "/"}}
 
@@ -57,7 +57,11 @@ def build(emit, site, ld_json, breadcrumbs):
     slug = "mcat-anki-decks-anking-miledown-pankow"
     url = f"{base}/compare/{slug}.html"
     title = "AnKing vs MileDown vs Pankow vs StudyStore: MCAT Anki Decks Compared"
-    desc = "Pankow's Psych/Soc MCAT Anki deck vs AnKing and MileDown: dated, sourced comparison of size, price, coverage and where each deck lives, plus StudyStore packs."
+    pk = next(r for r in d["decks"] if r["name"].startswith("Pankow"))
+    deck_mod = "2026-12-22"  # page text last changed (Pankow size in the snippet); the numbers stay as checked on `day`
+    # the snippet answers "how many cards are in the pankow deck" with the sourced numbers from the table below
+    desc = (f"Pankow's Psych/Soc MCAT Anki deck has {pk['notes']:,} notes on AnkiWeb (about {pk['cards_approx']:,} cards per one guide), "
+            "compared with AnKing and MileDown on size, price and coverage.")
     rows = []
     for r in d["decks"]:
         size = E(r["size"]) + (" (approximate)" if r.get("approximate") else "")
@@ -76,7 +80,7 @@ def build(emit, site, ld_json, breadcrumbs):
 <h2>The short version</h2>
 <ul>
 <li><strong>AnKing, MileDown and Pankow are free.</strong> If you want one big community deck and are happy to unsuspend cards as you go, start there. AnKing is the largest; third-party guides describe it as merged from earlier decks including MileDown and Pankow.</li>
-<li><strong>Pankow covers Psych/Soc only.</strong> People often pair it with a science deck.</li>
+<li><strong>Pankow covers Psych/Soc only.</strong> Its AnkiWeb listing shows {pk['notes']:,} notes; one third-party guide counts about {pk['cards_approx']:,} cards (both checked {E(pk['as_of'])}, sources in the table). People often pair it with a science deck.</li>
 <li><strong>StudyStore packs are paid and split by AAMC content category.</strong> Each pack is a deck plus a study guide, a cheat sheet and practice questions for one category, so they suit someone patching a few weak categories rather than replacing a free deck.</li>
 </ul>
 <h2>Side by side</h2>
@@ -98,7 +102,7 @@ def build(emit, site, ld_json, breadcrumbs):
 <p class="meta"><a class="reportlink" href="{{{{root}}}}report.html" data-report>Spotted an outdated number? Report a problem or suggest something</a></p>
 </article>"""
     emit(f"compare/{slug}.html", "Pankow vs AnKing vs MileDown: MCAT Anki Decks Compared | StudyStore", desc, body,
-         head_extra=ld_json(article_ld(base, url, title, desc, day), breadcrumbs(("MCAT comparison guides", f"{base}/compare/index.html"), (title, url))), lastmod=day)
+         head_extra=ld_json(article_ld(base, url, title, desc, day, deck_mod), breadcrumbs(("MCAT comparison guides", f"{base}/compare/index.html"), (title, url))), lastmod=deck_mod)
 
     # ---------------- cost ----------------
     slug2 = "mcat-prep-cost-courses-vs-diy"
