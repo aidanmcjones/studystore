@@ -71,7 +71,7 @@ Take K = 4 and 60 mL of water. One 60 mL portion of ether leaves 60 / (60 + 240)
 - Using the wrong pK<sub>a</sub> for an amine. Compare the wash pH with the pK<sub>a</sub> of the ammonium ion, not with the very high pK<sub>a</sub> of the N-H bond in the neutral amine.
 - Expecting an alcohol to follow a phenol into NaOH. It does not.
 - Forgetting the return step. What sits in the water layer is a salt, and it must be neutralized to give back the original compound.
-- Confusing the basis of separation. Extraction sorts by solubility and charge, distillation sorts by boiling point, and chromatography sorts by affinity for a stationary phase.
+- Confusing the basis of separation. Extraction sorts by solubility and charge, distillation sorts by boiling point, and chromatography sorts by affinity for a stationary phase. See [separation techniques for the MCAT](mcat-separation-techniques.html) for a side-by-side comparison.
 
 The [5C Separations, Purification and Spectroscopy pack](../products/5c-separations-spectroscopy.html) adds flashcards and more practice across the whole category, and you can try a [free sampler](/#sampler) first.
 
