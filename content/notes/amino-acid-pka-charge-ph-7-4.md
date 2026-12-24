@@ -83,7 +83,7 @@ The pI predicts behavior, and these are the effects that get tested.
 
 - **Electrophoresis and isoelectric focusing.** In an electric field, a molecule at a pH below its pI carries a net positive charge and moves toward the cathode (the negative electrode). At a pH above its pI it is net negative and moves toward the anode. At the pI it does not migrate. Isoelectric focusing exploits this by running proteins through a pH gradient until each one stops at its own pI.
 - **Solubility.** A molecule with no net charge has no electrostatic repulsion from its neighbors, so proteins are usually least soluble at their pI and tend to precipitate there.
-- **Ion exchange chromatography.** At a pH below its pI, a protein is positively charged and sticks to a negatively charged (cation exchange) column. Above its pI it sticks to a positively charged (anion exchange) column.
+- **Ion exchange chromatography.** At a pH below its pI, a protein is positively charged and sticks to a negatively charged (cation exchange) column. Above its pI it sticks to a positively charged (anion exchange) column. For when to pick each method, see [MCAT separation techniques compared](mcat-separation-techniques.html).
 
 The same logic scales from single amino acids to whole proteins. The pI of a protein depends mainly on the proportions of its acidic and basic side chains, plus its terminal groups.
 

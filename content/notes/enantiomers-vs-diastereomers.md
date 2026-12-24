@@ -43,7 +43,7 @@ Conformers are a different matter. Two chair forms of the same cyclohexane, or t
 
 Enantiomers have identical melting points, boiling points, densities, solubilities in ordinary solvents, and IR and NMR spectra. Their only measurable difference in an achiral setting is the direction they rotate plane-polarized light: equal magnitude, opposite sign. A 50:50 mixture, a **racemic mixture**, shows no net rotation.
 
-Diastereomers generally differ in those properties because their atoms sit at different distances from one another. That means a mixture of diastereomers can be separated by ordinary distillation, recrystallization or standard chromatography, while a mixture of enantiomers cannot.
+Diastereomers generally differ in those properties because their atoms sit at different distances from one another. That means a mixture of diastereomers can be separated by ordinary distillation, recrystallization or standard chromatography, while a mixture of enantiomers cannot. The [MCAT separation techniques](mcat-separation-techniques.html) note covers what each method separates by.
 
 **Resolution** uses this. React a racemic acid with a single enantiomer of a chiral base. The (R)-acid and (S)-acid now form two salts, (R)-acid with (S)-base and (S)-acid with (S)-base, which are diastereomers. Separate the salts by crystallization, then release each acid. The trick turns an enantiomer problem into a diastereomer problem.
 
