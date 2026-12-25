@@ -180,6 +180,7 @@ const form = new URLSearchParams({ email: "nojs@example.com", list_id: "studysto
 r = await cpost(form, { ctype: "application/x-www-form-urlencoded", referer: "https://www.studystore.co/tools/mcat-study-schedule.html?x=1" });
 h = await r.text();
 ok(r.status === 200 && /You are on the list/.test(h), "no-JS form: pending page");
+ok(/href="\/assets\/free\/studystore-mcat-sample-cheat-sheet\.pdf"/.test(h) && !/We sent|we will email/.test(h), "no-JS form: page links the sample PDF and promises no email");
 ok(rows().find((q) => q.email === "nojs@example.com").source_page === "/tools/mcat-study-schedule.html" && rows().find((q) => q.email === "nojs@example.com").utm_source === "pinterest", "no-JS form: Referer source_url, flat utm fields");
 r = await cpost(form.replace("nojs%40", "nojs2%40"), { ctype: "application/x-www-form-urlencoded" });
 h = await r.text();

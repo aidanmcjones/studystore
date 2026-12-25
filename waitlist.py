@@ -59,7 +59,7 @@ def signup(root):
 <div class="wlcopy">
 <p class="eyebrow mono"><span class="dot"></span>Free MCAT sampler</p>
 <h2 id="signup-h">{SIGNUP_HEADLINE}</h2>
-<p>Enter your email and download a real page set from a paid pack: the {SAMPLE_NAME}. The download opens on this page. Free, no card.</p>
+<p>Enter your email and download a real page set from a paid pack: the {SAMPLE_NAME}. The download link appears as soon as you send the form. Free, no card.</p>
 <p>Prefer not to sign up? The sampler is open to everyone: <a href="{root}notes/index.html" data-track="sampler">free notes</a>, <a href="{root}practice/index.html" data-track="sampler">practice sets</a> and the <a href="{root}tools/mcat-study-schedule.html">study schedule generator</a>.</p>
 </div>
 <form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{SUBSCRIBE_URL}">
@@ -85,7 +85,7 @@ def capture(root, uid="cc", label=CAPTURE_LABEL, button=CAPTURE_BUTTON, extra_cl
     handlers as signup(); ids are prefixed cc- so it can sit on a page next to signup() or box(). The PDF download
     appears in place as soon as the form is sent (_done), so the sample never waits on the confirm email."""
     consent = html.escape(CONSENT_TEXT)
-    return f"""<section class="waitlist waitlist-cta{(' ' + extra_class) if extra_class else ''}" aria-label="Free cheat sheet by email">
+    return f"""<section class="waitlist waitlist-cta{(' ' + extra_class) if extra_class else ''}" aria-label="Free cheat sheet download">
 <form class="wlform" method="post" action="/api/subscribe" data-waitlist data-endpoint="{SUBSCRIBE_URL}">
 <label for="{uid}-email">{html.escape(label)}</label>
 <input id="{uid}-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com">
@@ -103,7 +103,7 @@ def capture(root, uid="cc", label=CAPTURE_LABEL, button=CAPTURE_BUTTON, extra_cl
 def box(root, launch=True):
     """launch=True: checkout is not open yet (product pages for packs that are not buyable)."""
     lead = (f"Join the list and download a free sample from a paid pack: the {SAMPLE_NAME}. "
-            "We also email free MCAT notes and practice sets.")
+            "The download link appears as soon as you send the form.")
     consent = html.escape(CONSENT_TEXT)
     return f"""<section class="waitlist" id="waitlist" aria-labelledby="waitlist-h">
 <div class="wlcopy">
