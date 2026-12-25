@@ -83,7 +83,7 @@ const PAGE = (title, msg, status = 200) => new Response(
   { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Content-Type": "text/html; charset=utf-8" } });
 
 const MSG = {
-  ok: ["Check your email", "We sent a link to confirm your address. Nothing else is sent until you click it."],
+  ok: ["You are on the list", "If we email you, the first message will be a link to confirm your address."],
   pending: ["You are on the list", "If we email you, the first message will be a link to confirm your address."],
   legacy: ["You are on the list", "If we email you, the first message will be a link to confirm your address."],
   rate_limited: ["Please try again later", "Too many tries from this connection. Wait a few minutes and try again."],
