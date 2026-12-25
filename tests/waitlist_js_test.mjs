@@ -77,7 +77,7 @@ ok(!JSON.stringify(t.tracked).includes("@"), "email never sent to analytics");
 t = make(); t.set(() => ({ status: 202, body: { ok: true, status: "pending" } }));
 await t.submit("a@b.co");
 ok(t.calls.length === 1 && t.calls[0].url === EP, "pending: one POST, no other endpoint");
-ok(!t.done.hidden && t.h.textContent === "You are on the list" && /email you a link to confirm/.test(t.msg.textContent), "pending message is honest about the later confirm email");
+ok(!t.done.hidden && t.h.textContent === "You are on the list" && /^Your free sample is below\. If we email you, .* link to confirm/.test(t.msg.textContent), "pending message points to the download and promises no email");
 
 t = make(); t.set(() => ({ status: 400, body: { error: { code: "bad_email" } } }));
 await t.submit("a@b.co");

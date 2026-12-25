@@ -14,7 +14,7 @@
     rate_limited: "Too many tries from this connection. Please wait a few minutes and try again.",
     failed: "Could not reach the server. Please try again."
   };
-  var PENDING = "You are on the list. Before we send anything else, we will email you a link to confirm your address.";
+  var PENDING = "Your free sample is below. If we email you, the first message will be a link to confirm your address.";
 
   function firstTouch(k) {
     if (k === "utm_source" && W.ssQA) return "selftest"; // QA browser (exp.js): keep test signups out of metrics

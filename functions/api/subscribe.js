@@ -82,10 +82,12 @@ const PAGE = (title, msg, status = 200) => new Response(
 <body><main class="wrap narrow legal"><h1>${title}</h1><p>${msg}</p><p><a href="/">Back to StudyStore</a> &middot; <a href="/notes/">Free notes</a></p></main></body></html>`,
   { status, headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "Content-Type": "text/html; charset=utf-8" } });
 
+// No email sender exists yet, so the page hands over the sample itself and promises no message.
+const LISTED = `<a href="/assets/free/studystore-mcat-sample-cheat-sheet.pdf" download>Download your free sample: 3-page Amino Acids, Proteins and Enzymes cheat sheet (PDF)</a>. If we email you, the first message will be a link to confirm your address.`;
 const MSG = {
-  ok: ["Check your email", "We sent a link to confirm your address. Nothing else is sent until you click it."],
-  pending: ["You are on the list", "Before we send anything else, we will email you a link to confirm your address."],
-  legacy: ["You are on the list", "Before we send anything, we will email you a link to confirm your address."],
+  ok: ["You are on the list", LISTED],
+  pending: ["You are on the list", LISTED],
+  legacy: ["You are on the list", LISTED],
   rate_limited: ["Please try again later", "Too many tries from this connection. Wait a few minutes and try again."],
   bad: ["Please check your email address", "That address did not look right. Go back and try again."],
 };
