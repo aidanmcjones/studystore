@@ -6,7 +6,7 @@ import { CONSENT_TEXTS, LIST_ID } from "../functions/api/subscribe.js";
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) pass++; else { fail++; console.log("FAIL:", n); } };
 const rd = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
-const HEAD = "Free sample: a 3-page MCAT cheat sheet (PDF), plus 6 short high-yield lessons by email";
+const HEAD = "Free sample: a 3-page MCAT cheat sheet (PDF), ready to download now";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 // Home keeps the full signup block. Notes carry the free cheat-sheet capture inside the end-of-page topic offer
@@ -30,6 +30,8 @@ function check(name, h, offer = false) {
 }
 
 check("home", rd("index.html"));
+// Nothing can send email right now, so no page may promise lessons or a confirm email.
+ok(!/lessons by email|lessons follow|We sent a link/.test(rd("index.html")), "home: no promise of emails");
 const notes = readdirSync(new URL("../notes/", import.meta.url)).filter((f) => f.endsWith(".html") && f !== "index.html");
 ok(notes.length > 0, "notes built");
 for (const f of notes) check("notes/" + f, rd("notes/" + f), true);

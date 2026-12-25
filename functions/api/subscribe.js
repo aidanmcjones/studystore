@@ -84,8 +84,8 @@ const PAGE = (title, msg, status = 200) => new Response(
 
 const MSG = {
   ok: ["Check your email", "We sent a link to confirm your address. Nothing else is sent until you click it."],
-  pending: ["You are on the list", "Before we send anything else, we will email you a link to confirm your address."],
-  legacy: ["You are on the list", "Before we send anything, we will email you a link to confirm your address."],
+  pending: ["You are on the list", "If we email you, the first message will be a link to confirm your address."],
+  legacy: ["You are on the list", "If we email you, the first message will be a link to confirm your address."],
   rate_limited: ["Please try again later", "Too many tries from this connection. Wait a few minutes and try again."],
   bad: ["Please check your email address", "That address did not look right. Go back and try again."],
 };
