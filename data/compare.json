@@ -6,13 +6,34 @@
    "size": "about 6,200 cards",
    "approximate": true,
    "price": "Free; optional AnkiHub sync subscription (about $5 a month or $50 a year per the source)",
-   "covers": "All sections; described as merged from MileDown, Abdullah and Pankow",
+   "covers": "All sections; its wiki says it is based on MileDown with the Abdullah and Coffin updates, plus MrPankow's Psych/Soc deck",
    "host": "AnkiHub",
    "url": "https://testpreppal.com/mcat/flashcards/anking",
    "source_type": "third-party",
    "as_of": "2026-10-21",
    "source_name": "TestPrepPal",
-   "page_date": "2026-02-19"
+   "page_date": "2026-02-19",
+   "also": {
+    "source_name": "AnKing MCAT Deck Wiki",
+    "url": "https://community.ankihub.net/t/anking-mcat-deck-wiki/132979",
+    "source_type": "own",
+    "page_date": "2025-12-05",
+    "as_of": "2026-12-26"
+   }
+  },
+  {
+   "name": "Captain Hook",
+   "size": "7,002 cards (its wiki, January 2026)",
+   "cards": 7002,
+   "approximate": true,
+   "price": "Free version without updates; updates come through AnkiHub",
+   "covers": "Described by its author as a highly comprehensive MCAT deck, built by reorganizing the Jack Sparrow deck",
+   "host": "AnkiHub",
+   "url": "https://community.ankihub.net/t/wiki-captain-hook-mcat-deck-by-captainhook-mcat/586563",
+   "source_type": "own",
+   "as_of": "2026-12-26",
+   "source_name": "Captain Hook MCAT Deck Wiki",
+   "page_date": "2026-01-31"
   },
   {
    "name": "MileDown",
