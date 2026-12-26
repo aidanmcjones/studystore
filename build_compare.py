@@ -58,14 +58,15 @@ def build(emit, site, ld_json, breadcrumbs):
     url = f"{base}/compare/{slug}.html"
     title = "AnKing vs MileDown vs Pankow vs StudyStore: MCAT Anki Decks Compared"
     pk = next(r for r in d["decks"] if r["name"].startswith("Pankow"))
-    deck_mod = "2026-12-22"  # page text last changed (Pankow size in the snippet); the numbers stay as checked on `day`
+    deck_mod = "2026-12-26"  # page text last changed (Captain Hook row, AnKing sources); the numbers stay as checked on `day`
+    ch = next(r for r in d["decks"] if r["name"] == "Captain Hook")
     # the snippet answers "how many cards are in the pankow deck" with the sourced numbers from the table below
     desc = (f"Pankow's Psych/Soc MCAT Anki deck has {pk['notes']:,} notes on AnkiWeb (about {pk['cards_approx']:,} cards per one guide), "
             "compared with AnKing and MileDown on size, price and coverage.")
     rows = []
     for r in d["decks"]:
         size = E(r["size"]) + (" (approximate)" if r.get("approximate") else "")
-        rows.append([f'<strong>{E(r["name"])}</strong>', size, E(r["price"]), E(r["covers"]), E(r["host"]), src(r) + ("; " + src(r["also"]) if r.get("also") else "")])
+        rows.append([f'<strong>{E(r["name"])}</strong>', size, E(r["price"]), E(r["covers"]), E(r["host"]), "; ".join(src(s) for s in [r, *(r["also"] if isinstance(r.get("also"), list) else [r["also"]] if r.get("also") else [])])])
     rows.append(["<strong>StudyStore packs</strong> (our own product)", f"{cards:,} cards across {len(packs)} packs, one per AAMC content category (exact count from our catalog)",
                  f'${lo} to ${hi} per pack; section bundles {E(" or ".join(sec_prices))}; all {len(packs)} for {E(full["price"]) if full else "n/a"}',
                  "All sections plus CARS strategy; each pack adds a study guide, cheat sheet and practice questions",
@@ -74,12 +75,14 @@ def build(emit, site, ld_json, breadcrumbs):
 <p class="eyebrow">Comparison guide</p>
 <h1>{E(title)}</h1>
 {{{{topbuy:feat}}}}
-<p class="meta">By StudyStore &middot; Checked {E(day)} &middot; StudyStore sells one of the products compared here</p>
+<p class="meta">By StudyStore &middot; Checked {E(day)}; AnKing and Captain Hook checked {E(ch["as_of"])} &middot; StudyStore sells one of the products compared here</p>
 <div class="prose">
 <p><strong>Disclosure:</strong> StudyStore wrote this page and sells MCAT study packs. Numbers for other decks come only from the maker's own page or a dated third-party page, linked in each row. Where a number is a note count, an estimate, or differs between sources, the row says so. Corrections are welcome through the report link at the bottom.</p>
 <h2>The short version</h2>
 <ul>
-<li><strong>AnKing, MileDown and Pankow are free.</strong> If you want one big community deck and are happy to unsuspend cards as you go, start there. AnKing is the largest; third-party guides describe it as merged from earlier decks including MileDown and Pankow.</li>
+<li><strong>MileDown and Pankow are free; AnKing now needs a paid AnkiHub plan</strong> (from $6 a month or $66 a year, checked {E(ch["as_of"])}). For a free all-section community deck, start with MileDown and add Pankow for Psych/Soc if you want more depth there.</li>
+<li><strong>AnKing already includes Pankow.</strong> The AnKing wiki says the deck is based on MileDown, with updates merged from the Abdullah and Coffin versions, and that MrPankow worked with the team to integrate his Psych/Soc deck. If you use AnKing, adding the separate Pankow deck is likely to repeat cards.</li>
+<li><strong>AnKing vs Captain Hook:</strong> Captain Hook is a reorganized version of the Jack Sparrow deck, and its wiki counts {ch['cards']:,} cards. AnKing grew out of MileDown and is about 6,200 cards per one third-party guide. Both are updated through AnkiHub; Captain Hook also has a free version that does not get updates.</li>
 <li><strong>Pankow covers Psych/Soc only.</strong> Its AnkiWeb listing shows {pk['notes']:,} notes; one third-party guide counts about {pk['cards_approx']:,} cards (both checked {E(pk['as_of'])}, sources in the table). People often pair it with a science deck.</li>
 <li><strong>StudyStore packs are paid and split by AAMC content category.</strong> Each pack is a deck plus a study guide, a cheat sheet and practice questions for one category, so they suit someone patching a few weak categories rather than replacing a free deck.</li>
 </ul>
@@ -88,10 +91,10 @@ def build(emit, site, ld_json, breadcrumbs):
 <h2>Reading the numbers</h2>
 <p><strong>Notes are not cards.</strong> AnkiWeb counts notes. One cloze note with three blanks makes three cards, so a deck's card count is usually higher than its note count. That is why the AnkiWeb note counts and the third-party card counts above do not match, and why we list both where we have them.</p>
 <p><strong>Decks change.</strong> Shared decks get re-uploaded and merged. The MileDown deck exists on AnkiWeb in more than one upload with slightly different note counts, and the AnKing deck is maintained on AnkiHub, whose pages need a login, so we could not read a count from the maker directly. Check the source link before relying on any number.</p>
-<p><strong>Price.</strong> The three community decks are free to download. Third-party guides note an optional AnkiHub subscription for syncing updates to the AnKing deck; see the AnKing row's source for the listed price.</p>
+<p><strong>Price.</strong> MileDown and Pankow are free to download, and Captain Hook has a free version that does not get updates. The AnKing deck is synced through AnkiHub, and a third-party guide that checked the plans says the free plan does not include it; see the AnKing row for the price and source.</p>
 <h2>Which one fits</h2>
 <ul>
-<li>Starting content review with months to go and no budget: a free community deck plus <a href="../notes/index.html">free notes</a> and <a href="../practice/index.html">free practice sets</a> for the topics the deck covers thinly.</li>
+<li>Starting content review with months to go and no budget: a free community deck (MileDown, or the free Captain Hook version) plus <a href="../notes/index.html">free notes</a> and <a href="../practice/index.html">free practice sets</a> for the topics the deck covers thinly.</li>
 <li>Psych/Soc is your weak section: Pankow's deck is the dedicated free option.</li>
 <li>A few specific weak categories after a practice test: use free practice sets to confirm them, then decide whether you want a ready-made guide and cheat sheet for just those categories. The <a href="../tools/mcat-study-schedule.html">schedule generator</a> plans the weeks either way.</li>
 </ul>

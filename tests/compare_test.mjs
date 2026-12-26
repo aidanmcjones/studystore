@@ -22,8 +22,13 @@ for (const [name, h] of [["decks", decks], ["cost", cost]]) {
 const sourced = (r) => /<a href="https:\/\/[^"]+" rel="noopener">[^<]+<\/a> \((own page|third-party page|AnkiWeb shared-deck listing, uploader not verified as the maker)(, page dated \d{4}-\d\d-\d\d)?, checked \d{4}-\d\d-\d\d\)/.test(r);
 const deckRows = rows(decks).filter((r) => !r.includes("StudyStore packs"));
 ok(deckRows.length === data.decks.length && deckRows.every(sourced), "every competitor deck row is sourced and dated");
-ok(deckRows.every((r) => r.includes("(approximate)")), "deck sizes marked approximate");
-ok(deckRows.slice(1).every((r) => r.includes("premiermcatprep.com")), "third-party card counts link their source");
+ok(data.decks.every((x) => deckRows.find((r) => r.includes(`<strong>${x.name}</strong>`)).includes("(approximate)") === !!x.approximate), "approximate deck sizes marked, exact ones not");
+ok(!/AnKing[^.<]*(is|are) free/.test(decks) && decks.includes("AnKing now needs a paid AnkiHub plan") && data.decks[0].price.includes("$6 a month or $66 a year"), "AnKing is not called free; price matches its row");
+ok(deckRows.filter((r) => /<strong>(MileDown|Pankow)/.test(r)).length === 2 && deckRows.filter((r) => /<strong>(MileDown|Pankow)/.test(r)).every((r) => r.includes("premiermcatprep.com")), "third-party card counts link their source");
+const ch = data.decks.find((r) => r.name === "Captain Hook");
+ok(ch.size.includes(ch.cards.toLocaleString("en-US") + " cards") && decks.includes("its wiki counts " + ch.cards.toLocaleString("en-US") + " cards"), "Captain Hook size matches its sourced row");
+ok(decks.includes("AnKing already includes Pankow") && decks.includes("community.ankihub.net/t/anking-mcat-deck-wiki/132979"), "AnKing/Pankow answer links the AnKing wiki");
+ok(!decks.includes("AnKing is the largest"), "no unsupported largest-deck claim");
 const cards = site.products.filter((p) => p.status === "available").reduce((s, p) => s + p.contents.cards, 0);
 ok(decks.includes(cards.toLocaleString("en-US") + " cards across"), "StudyStore card count from site.json");
 const pk = data.decks.find((r) => r.name.startsWith("Pankow"));
