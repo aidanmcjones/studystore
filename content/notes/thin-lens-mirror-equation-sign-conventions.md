@@ -55,7 +55,7 @@ For one lens or mirror with a real object, the sign of m also tells you the imag
 
 **Example.** A 4 cm tall object stands 15 cm in front of a concave mirror with f = +10 cm. 1/d<sub>i</sub> = 1/10 - 1/15 = 1/30, so d<sub>i</sub> = +30 cm and m = -30/15 = **-2**. The image height is h<sub>i</sub> = m &times; h<sub>o</sub> = -2 &times; 4 = **-8 cm**: 8 cm tall and inverted. A convex lens with the same f and d<sub>o</sub> gives the same m; only the side the image forms on changes.
 
-If your class writes m = v/u for lenses, with no minus sign, it is using the Cartesian convention covered next. The sign of m still means the same thing.
+In the Cartesian convention, covered next, the lens formula is m = v/u with no minus sign, and the sign of m means the same thing. Some courses also use v/u for size only, with real distances counted as positive. In that case, get the orientation from the image type: real is inverted, virtual is upright.
 
 ## If your class uses the Cartesian sign convention
 
