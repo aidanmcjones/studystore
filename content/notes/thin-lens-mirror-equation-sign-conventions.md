@@ -1,11 +1,11 @@
 ---
 title: Thin Lens and Mirror Equation: Sign Conventions for the MCAT
 description: Solve any lens or mirror problem with 1/f = 1/do + 1/di and m = -di/do, using one sign convention, an image table and four worked examples.
-seo_title: Thin Lens and Mirror Equation Sign Conventions
-seo_description: Solve lens and mirror problems with 1/f = 1/do + 1/di using one sign convention, an image table and four worked examples.
+seo_title: Thin Lens & Mirror Equation Sign Conventions, Magnification
+seo_description: Signs for f, di and magnification in lenses and mirrors: m = -di/do, negative m is inverted, positive m is upright. Tables and worked examples.
 product: 4d-light-sound-optics
 published: 2026-10-20
-updated: 2026-12-08
+updated: 2026-12-27
 related: concave-vs-convex-mirrors-focal-length-sign
 ---
 
@@ -40,6 +40,22 @@ Two ideas make the table memorable.
 **Converging gets a plus, whatever the surface is called.** The words flip between mirrors and lenses, which is the most common source of sign errors. A concave mirror curves in like a cave and gathers light to a focus. A convex lens is thick in the middle and also gathers light. Both are converging, both get positive f. Their partners, the convex mirror and the concave lens, both spread light out and get negative f.
 
 A quick check for a single element with a real object: a real image is always inverted, and a virtual image is always upright. If your answer has a real, upright image from one lens, a sign went wrong.
+
+## Magnification sign convention for lenses and mirrors
+
+The rule is the same for a lens and a mirror: **m = -d<sub>i</sub>/d<sub>o</sub>**. A **negative m means the image is inverted**, and a **positive m means it is upright**. The sign says nothing about size. Size comes from |m|, so m = -2 is an inverted image twice as tall as the object.
+
+For one lens or mirror with a real object, the sign of m also tells you the image type:
+
+| Element | Object position | Sign of m | Image |
+|---|---|---|---|
+| Concave mirror or convex lens | Outside f | Negative | Real, inverted |
+| Concave mirror or convex lens | Inside f | Positive, greater than 1 | Virtual, upright, enlarged |
+| Convex mirror or concave lens | Anywhere | Positive, less than 1 | Virtual, upright, reduced |
+
+**Example.** A 4 cm tall object stands 15 cm in front of a concave mirror with f = +10 cm. 1/d<sub>i</sub> = 1/10 - 1/15 = 1/30, so d<sub>i</sub> = +30 cm and m = -30/15 = **-2**. The image height is h<sub>i</sub> = m &times; h<sub>o</sub> = -2 &times; 4 = **-8 cm**: 8 cm tall and inverted. A convex lens with the same f and d<sub>o</sub> gives the same m; only the side the image forms on changes.
+
+In the Cartesian convention, covered next, the lens formula is m = v/u with no minus sign, and the sign of m means the same thing. Some courses also use v/u for size only, with real distances counted as positive. In that case, get the orientation from the image type: real is inverted, virtual is upright.
 
 ## If your class uses the Cartesian sign convention
 
