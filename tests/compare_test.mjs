@@ -20,7 +20,8 @@ for (const [name, h] of [["decks", decks], ["cost", cost]]) {
 }
 // every third-party or maker number row links its source with a check date
 const sourced = (r) => /<a href="https:\/\/[^"]+" rel="noopener">[^<]+<\/a> \((own page|third-party page|AnkiWeb shared-deck listing, uploader not verified as the maker)(, page dated \d{4}-\d\d-\d\d)?, checked \d{4}-\d\d-\d\d\)/.test(r);
-const deckRows = rows(decks).filter((r) => !r.includes("StudyStore packs"));
+const pkSection = (decks.match(/<h2 id="pankow-deck">.*?(?=<h2>)/s) || [""])[0];
+const deckRows = rows(decks.replace(pkSection, "")).filter((r) => !r.includes("StudyStore packs"));
 ok(deckRows.length === data.decks.length && deckRows.every(sourced), "every competitor deck row is sourced and dated");
 ok(data.decks.every((x) => deckRows.find((r) => r.includes(`<strong>${x.name}</strong>`)).includes("(approximate)") === !!x.approximate), "approximate deck sizes marked, exact ones not");
 ok(!/AnKing[^.<]*(is|are) free/.test(decks) && decks.includes("AnKing now needs a paid AnkiHub plan") && data.decks[0].price.includes("$6 a month or $66 a year"), "AnKing is not called free; price matches its row");
@@ -37,6 +38,11 @@ ok(pk.size.includes(n(pk.notes) + " notes") && pk.size.includes("about " + n(pk.
 const metaDesc = (decks.match(/<meta name="description" content="([^"]+)"/) || [])[1] || "";
 ok(metaDesc.includes(n(pk.notes) + " notes") && metaDesc.includes(n(pk.cards_approx) + " cards") && metaDesc.length <= 170, "deck page description answers the Pankow size, within 170 chars");
 ok(decks.includes("Its AnkiWeb listing shows " + n(pk.notes) + " notes; one third-party guide counts about " + n(pk.cards_approx) + " cards"), "short version states the Pankow size with attribution");
+const ups = data.pankow_uploads, upRows = rows(pkSection);
+ok(upRows.length === ups.rows.length && ups.rows.every((u) => upRows.some((r) => r.includes(`<td>${u.id}</td>`) && r.includes(`<td class=n>${n(u.notes)}</td>`) && r.includes(`<td class=n>${n(u.images)}</td>`) && r.includes(u.updated))), "every Pankow upload row matches the data");
+ok(pkSection.includes(ups.as_of) && pkSection.includes("does not say whether any of them was posted by the deck's author"), "Pankow uploads are dated and not credited to the author");
+const same = ups.rows.filter((u) => u.notes === pk.notes);
+ok(pk.url.endsWith("/" + ups.rows[0].id) && pkSection.includes(`href="${pk.url}"`) && same.length > 1 && same.every((u) => u.images === same[0].images), "the source upload is listed first; the copies share note and image counts");
 ok(cost.includes("Estimate, not advice"), "cost page: YMYL label");
 const tableRows = rows(cost).filter((r) => r.includes('rel="noopener"'));
 ok(tableRows.length === 3 + 7 + data.courses.length, "fee, prep and course rows each carry a source");
