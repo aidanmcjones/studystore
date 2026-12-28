@@ -84,6 +84,16 @@
    }
   }
  ],
+ "pankow_uploads": {
+   "as_of": "2026-12-28",
+   "rows": [
+    {"title": "Mr. Pankow P/S", "id": 710572280, "notes": 1761, "images": 648, "updated": "2025-08-15"},
+    {"title": "Pankow", "id": 898280923, "notes": 1761, "images": 648, "updated": "2026-08-13"},
+    {"title": "Pankow", "id": 1023433075, "notes": 1761, "images": 648, "updated": "2025-03-24"},
+    {"title": "Pankow deck w/ subsections named", "id": 1092044761, "notes": 1763, "images": 653, "updated": "2026-06-03"},
+    {"title": "PankowPS", "id": 1609463979, "notes": 1901, "images": 713, "updated": "2025-07-29"}
+   ]
+  },
  "aamc": [
   {
    "id": "reg_standard",

@@ -58,8 +58,19 @@ def build(emit, site, ld_json, breadcrumbs):
     url = f"{base}/compare/{slug}.html"
     title = "AnKing vs MileDown vs Pankow vs StudyStore: MCAT Anki Decks Compared"
     pk = next(r for r in d["decks"] if r["name"].startswith("Pankow"))
-    deck_mod = "2026-12-26"  # page text last changed (Captain Hook row, AnKing sources); the numbers stay as checked on `day`
+    deck_mod = "2026-12-28"  # page text last changed (Pankow uploads table); the numbers in the main table stay as checked on `day`
     ch = next(r for r in d["decks"] if r["name"] == "Captain Hook")
+    up = d["pankow_uploads"]
+    up_rows = []
+    for u in up["rows"]:
+        # only the upload already sourced in the main table is linked; the copies are named by AnkiWeb id
+        name = f'<a href="{E(pk["url"])}" rel="noopener">{E(u["title"])}</a>' if pk["url"].endswith(f"/{u['id']}") else E(u["title"])
+        up_rows.append([name, str(u["id"]), f'{u["notes"]:,}', f'{u["images"]:,}', E(u["updated"])])
+    first = up["rows"][0]
+    same = [u for u in up["rows"] if (u["notes"], u["images"]) == (first["notes"], first["images"])]
+    word = lambda k: {2: "two", 3: "three", 4: "four", 5: "five"}.get(k, str(k))
+    copies = (f"{word(len(same))} uploads list the same {first['notes']:,} notes and {first['images']:,} images, so they look like copies of one deck. "
+              "A later date on a copy does not by itself mean newer content. ") if len(same) > 1 else ""
     # the snippet answers "how many cards are in the pankow deck" with the sourced numbers from the table below
     desc = (f"Pankow's Psych/Soc MCAT Anki deck has {pk['notes']:,} notes on AnkiWeb (about {pk['cards_approx']:,} cards per one guide), "
             "compared with AnKing and MileDown on size, price and coverage.")
@@ -75,9 +86,9 @@ def build(emit, site, ld_json, breadcrumbs):
 <p class="eyebrow">Comparison guide</p>
 <h1>{E(title)}</h1>
 {{{{topbuy:feat}}}}
-<p class="meta">By StudyStore &middot; Checked {E(day)}; AnKing and Captain Hook checked {E(ch["as_of"])} &middot; StudyStore sells one of the products compared here</p>
+<p class="meta">By StudyStore &middot; Checked {E(day)}; AnKing and Captain Hook checked {E(ch["as_of"])}; Pankow uploads checked {E(up["as_of"])} &middot; StudyStore sells one of the products compared here</p>
 <div class="prose">
-<p><strong>Disclosure:</strong> StudyStore wrote this page and sells MCAT study packs. Numbers for other decks come only from the maker's own page or a dated third-party page, linked in each row. Where a number is a note count, an estimate, or differs between sources, the row says so. Corrections are welcome through the report link at the bottom.</p>
+<p><strong>Disclosure:</strong> StudyStore wrote this page and sells MCAT study packs. Numbers for other decks come only from the maker's own page, a dated third-party page or an AnkiWeb listing. The main table links each source; the Pankow uploads table gives each listing's AnkiWeb ID. Where a number is a note count, an estimate, or differs between sources, the row says so. Corrections are welcome through the report link at the bottom.</p>
 <h2>The short version</h2>
 <ul>
 <li><strong>MileDown and Pankow are free; AnKing now needs a paid AnkiHub plan</strong> (from $6 a month or $66 a year, checked {E(ch["as_of"])}). For a free all-section community deck, start with MileDown and add Pankow for Psych/Soc if you want more depth there.</li>
@@ -88,6 +99,16 @@ def build(emit, site, ld_json, breadcrumbs):
 </ul>
 <h2>Side by side</h2>
 {table(["Deck", "Size", "Price", "Covers", "Where it lives", "Source"], rows, wide=True, label="MCAT Anki decks compared")}
+<h2 id="pankow-deck">Pankow deck for the MCAT: which upload to download</h2>
+<p>The Pankow deck (also called Mr. Pankow P/S) is a free Anki deck for the Psych/Soc section only. Searching AnkiWeb's shared decks for "pankow" on {E(up["as_of"])} showed {word(len(up_rows))} upload{"" if len(up_rows) == 1 else "s"}. AnkiWeb does not say whether any of them was posted by the deck's author.</p>
+{table(["AnkiWeb upload", "AnkiWeb ID", "Notes", "Images", "Last updated"], up_rows, num_cols=(2, 3), label="Pankow deck uploads on AnkiWeb")}
+<ul>
+<li><strong>Which one to pick:</strong> {copies}We use the first one, Mr. Pankow P/S, as the source for the numbers on this page.</li>
+<li><strong>If you want subsections:</strong> one upload is titled "Pankow deck w/ subsections named". We have not opened it to check how it is organized.</li>
+<li><strong>How to install it:</strong> download the file on a computer and double-click it to open it in the Anki desktop program, then sync to get it on your phone. AnkiWeb says shared decks cannot be added straight to an AnkiWeb account.</li>
+<li><strong>Before you download:</strong> if you already use AnKing, its wiki says Pankow's deck was integrated into it, so you probably do not need this one.</li>
+</ul>
+<p>To test yourself on the same section, try our free practice sets on <a href="../practice/6b-memory-encoding-retrieval-forgetting-ltp.html">memory</a>, <a href="../practice/7c-classical-operant-conditioning-reinforcement-schedules.html">conditioning</a> and <a href="../practice/8a-erikson-freud-kohlberg-vygotsky-development.html">development theories</a>.</p>
 <h2>Reading the numbers</h2>
 <p><strong>Notes are not cards.</strong> AnkiWeb counts notes. One cloze note with three blanks makes three cards, so a deck's card count is usually higher than its note count. That is why the AnkiWeb note counts and the third-party card counts above do not match, and why we list both where we have them.</p>
 <p><strong>Decks change.</strong> Shared decks get re-uploaded and merged. The MileDown deck exists on AnkiWeb in more than one upload with slightly different note counts, and the AnKing deck is maintained on AnkiHub, whose pages need a login, so we could not read a count from the maker directly. Check the source link before relying on any number.</p>
