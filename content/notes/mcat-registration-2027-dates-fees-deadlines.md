@@ -58,7 +58,7 @@ Deadlines fall at 11:59 p.m. in the local time of your test center, not your hom
 
 Each deadline is the last day of its price window, and it ends at 11:59 p.m. at your test center. Scores come out by 5:00 p.m. ET on the release date. Dates marked with an asterisk are offered at select US test centers only ([AAMC: US MCAT Calendar](https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0), checked December 29, 2026). November and December deadlines are in 2026; every other date in the table is in 2027.
 
-| Test | 60-day | 30-day | 10-day | Scores |
+| Test | 60-day | 30-day | 10-day | Score |
 |---|---|---|---|---|
 | Jan 15 | Nov 16 | Dec 16 | Jan 5 | Feb 16 |
 | Jan 16 | Nov 17 | Dec 17 | Jan 6 | Feb 16 |
