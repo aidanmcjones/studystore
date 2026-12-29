@@ -19,7 +19,7 @@ TEST_DATES_2027 = [
     "2027-09-03", "2027-09-10", "2027-09-11"]
 assert len(TEST_DATES_2027) == 35
 TEST_DATES_SOURCE = "https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0"
-TEST_DATES_CHECKED = "2026-10-21"
+TEST_DATES_CHECKED = "2026-12-29"
 
 # Free notes and practice pages by AAMC code are derived at build time from content frontmatter (build.py passes
 # them in), so every category with a free page links to it and nothing is hand-maintained here.
@@ -83,7 +83,7 @@ FAQ = {
 # Last real content change to each tools page (dateModified and sitemap lastmod). Bump the entry by hand when that
 # page changes. A build-date stamp here re-dirtied the committed pages and sitemap on every build, which made
 # ops/experiments.py refuse every publish ("site repo has other uncommitted edits").
-TOOLS_LASTMOD = {"mcat-study-schedule": "2026-12-09", "mcat-notion-template": "2026-12-09", "index": "2026-12-09"}   # #123 changed the schedule page and its card
+TOOLS_LASTMOD = {"mcat-study-schedule": "2026-12-29", "mcat-notion-template": "2026-12-09", "index": "2026-12-09"}   # #123 changed the schedule page and its card
 TOOLS_LASTMOD_DEFAULT = "2026-11-11"   # #110, the last change to the other tool pages
 def tools_lastmod(slug):
     return TOOLS_LASTMOD.get(slug, TOOLS_LASTMOD_DEFAULT)
@@ -217,7 +217,7 @@ def build(emit, site, products, notes_meta, notes_by_aamc=None, practice_by_aamc
          """<h2>How the plan is built</h2>
 <p>The plan counts the weeks between your start date and your test date, then divides them into three stretches. Early weeks are <strong>content review</strong>. Middle weeks shift toward <strong>practice and targeted review</strong>. The last week is a <strong>final stretch</strong> with no new content in the last two days. CARS gets a steady slice of every week because it rewards daily repetition more than cramming.</p>
 <p>During content review, your hours are split across the AAMC content categories in proportion to how many subtopics each one covers, using StudyStore's own topic titles and the public category codes (such as 1A or 5D). Marking a section as weak raises the weight of every category in it by half. Each week links the free StudyStore notes and free practice sets for its categories, so you can read first and then test yourself on the same topic. Practice weeks link the practice sets for the categories you are re-drilling.</p>
-<p>The 35 test dates come from the AAMC 2027 calendar (<a href="https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0" rel="noopener">AAMC U.S. MCAT calendar</a>, checked October 21, 2026). AAMC notes that U.S. and Canada testing on January 30, May 14, July 9 and August 28 is limited to select locations. Dates less than a week away are not offered. To keep the plan, print it or save it as a PDF; the print view shows only the plan.</p>
+<p>The 35 test dates come from the AAMC 2027 calendar (<a href="https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0" rel="noopener">AAMC U.S. MCAT calendar</a>, checked December 29, 2026). For the 60, 30 and 10-day change deadlines and the score release of each date, see <a href="../notes/mcat-registration-2027-dates-fees-deadlines.html">2027 MCAT dates and deadlines</a>. AAMC notes that U.S. and Canada testing on January 30, May 14, July 9 and August 28 is limited to select locations. Dates less than a week away are not offered. To keep the plan, print it or save it as a PDF; the print view shows only the plan.</p>
 <h2>A simple MCAT study schedule template</h2>
 <p>This is the generic shape every plan from the generator follows. Your own plan fills it in with real dates, hours and topics.</p>
 <div class="tablewrap"><table><thead><tr><th>Stage</th><th>Where it falls</th><th>What you do</th></tr></thead><tbody>
