@@ -9,7 +9,7 @@ updated: 2026-12-29
 related: how-long-to-study-for-the-mcat, mcat-study-schedule-weekly-plan, mcat-exam-format-sections-timing-breaks
 ---
 
-**Short answer:** Registration for every January to September 2027 MCAT date is open now through the AAMC's MCAT Registration System (MRS). Standard registration costs $360 ($145 with the Fee Assistance Program). The cheapest time to change your date is 60 or more days out, no refund exists inside 30 days, and nothing can be changed in the last 10 days before your exam.
+**Short answer:** Registration for every January to September 2027 MCAT date is open now through the AAMC's MCAT Registration System (MRS). Standard registration costs $360 ($145 with the Fee Assistance Program). The cheapest time to change your date is 60 or more days out, no refund exists inside 30 days, and nothing can be changed fewer than 10 days before your exam.
 
 ## Registration is open: what that means
 
@@ -58,7 +58,7 @@ Deadlines fall at 11:59 p.m. in the local time of your test center, not your hom
 
 Each deadline is the last day of its price window, and it ends at 11:59 p.m. at your test center. Scores come out by 5:00 p.m. ET on the release date. Dates marked with an asterisk are offered at select US test centers only ([AAMC: US MCAT Calendar](https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0), checked December 29, 2026).
 
-| Test date | 60-day deadline | 30-day deadline | 10-day deadline | Score release |
+| Test | 60-day | 30-day | 10-day | Scores |
 |---|---|---|---|---|
 | Jan 15 | Nov 16, 2026 | Dec 16, 2026 | Jan 5 | Feb 16 |
 | Jan 16 | Nov 17, 2026 | Dec 17, 2026 | Jan 6 | Feb 16 |
@@ -96,7 +96,7 @@ Each deadline is the last day of its price window, and it ends at 11:59 p.m. at 
 | Sep 10 | Jul 12 | Aug 11 | Aug 31 | Oct 12 |
 | Sep 11 | Jul 13 | Aug 12 | Sep 1 | Oct 12 |
 
-How to read a row: through the 60-day deadline a reschedule costs $55, through the 30-day deadline it costs $110, and through the 10-day deadline it costs $210. If a deadline has already passed, use the next column. The 10-day deadline is also the last day to book that date.
+How to read a row: through the 60-day deadline a reschedule costs $55, through the 30-day deadline it costs $110, and through the 10-day deadline it costs $210. If the 60-day or 30-day deadline has passed, the next one applies. After the 10-day deadline nothing can be changed, and that date can no longer be booked.
 
 For July 10, the AAMC page prints the 30-day deadline as "June 110". The table uses June 10, which is 30 days before the exam.
 
