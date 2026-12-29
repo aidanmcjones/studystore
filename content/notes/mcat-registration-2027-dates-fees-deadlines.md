@@ -56,16 +56,16 @@ Deadlines fall at 11:59 p.m. in the local time of your test center, not your hom
 
 ## 2027 US test dates, deadlines and score release
 
-Each deadline is the last day of its price window, and it ends at 11:59 p.m. at your test center. Scores come out by 5:00 p.m. ET on the release date. Dates marked with an asterisk are offered at select US test centers only ([AAMC: US MCAT Calendar](https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0), checked December 29, 2026).
+Each deadline is the last day of its price window, and it ends at 11:59 p.m. at your test center. Scores come out by 5:00 p.m. ET on the release date. Dates marked with an asterisk are offered at select US test centers only ([AAMC: US MCAT Calendar](https://students-residents.aamc.org/register-mcat-exam/us-mcat-calendar-scheduling-deadlines-and-score-release-dates-0), checked December 29, 2026). November and December deadlines are in 2026; every other date in the table is in 2027.
 
 | Test | 60-day | 30-day | 10-day | Scores |
 |---|---|---|---|---|
-| Jan 15 | Nov 16, 2026 | Dec 16, 2026 | Jan 5 | Feb 16 |
-| Jan 16 | Nov 17, 2026 | Dec 17, 2026 | Jan 6 | Feb 16 |
-| Jan 21 | Nov 22, 2026 | Dec 22, 2026 | Jan 11 | Feb 23 |
-| Jan 29 | Nov 30, 2026 | Dec 30, 2026 | Jan 19 | Mar 2 |
-| Jan 30* | Dec 1, 2026 | Dec 31, 2026 | Jan 20 | Mar 2 |
-| Feb 12 | Dec 14, 2026 | Jan 13 | Feb 2 | Mar 16 |
+| Jan 15 | Nov 16 | Dec 16 | Jan 5 | Feb 16 |
+| Jan 16 | Nov 17 | Dec 17 | Jan 6 | Feb 16 |
+| Jan 21 | Nov 22 | Dec 22 | Jan 11 | Feb 23 |
+| Jan 29 | Nov 30 | Dec 30 | Jan 19 | Mar 2 |
+| Jan 30* | Dec 1 | Dec 31 | Jan 20 | Mar 2 |
+| Feb 12 | Dec 14 | Jan 13 | Feb 2 | Mar 16 |
 | Mar 6 | Jan 5 | Feb 4 | Feb 24 | Apr 6 |
 | Mar 19 | Jan 18 | Feb 17 | Mar 9 | Apr 20 |
 | Apr 9 | Feb 8 | Mar 10 | Mar 30 | May 11 |
