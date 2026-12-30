@@ -53,7 +53,7 @@ def inline(t):
     t = t.replace("\x00", "")  # the stash markers below must not come from content
     t = re.sub(r"`([^`]+)`", stash, t)
     t = html.escape(t, quote=False)
-    t = re.sub(r"&amp;(#\d+|#x[0-9a-fA-F]+|[a-zA-Z]+);", r"&\1;", t)
+    t = re.sub(r"&amp;(#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);", r"&\1;", t)
     for tag in _KEEP:
         t = t.replace(f"&lt;{tag}&gt;", f"<{tag}>").replace(f"&lt;/{tag}&gt;", f"</{tag}>")
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
