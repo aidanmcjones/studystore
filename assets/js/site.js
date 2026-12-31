@@ -280,6 +280,54 @@
     go(0);
   })();
 
+  /* ---------- practice pages: tap a choice to answer ----------
+   * Without JS the choices are a plain list and the explanation is a <details>. Opening the explanation
+   * before answering shows the answer, so that question is locked and left out of the score. */
+  (function practiceTap() {
+    var items = $$(".pq"); if (!items.length) return;
+    var right = 0, answered = 0, missed = [], skipped = [], out = $("[data-pqresult]"), hint = $("[data-pqhint]");
+    if (hint) hint.textContent = "Tap an answer to check it and see the explanation.";
+    function finish() {
+      if (!out || answered + skipped.length < items.length) return;
+      var s = D.createElement("strong");
+      s.textContent = answered ? "You got " + right + " of " + answered + " right." : "You opened every explanation without answering.";
+      out.appendChild(s);
+      [["Missed: ", missed], [answered ? "Opened without answering: " : "", skipped]].forEach(function (g) {
+        if (!g[0] || !g[1].length) return;
+        var p = D.createElement("p"); p.appendChild(D.createTextNode(g[0]));
+        g[1].forEach(function (k, i) {
+          var a = D.createElement("a"); a.href = "#" + items[k].id; a.textContent = "question " + (k + 1);
+          if (i) p.appendChild(D.createTextNode(", "));
+          p.appendChild(a);
+        });
+        out.appendChild(p);
+      });
+    }
+    items.forEach(function (it, k) {
+      var ol = $("ol.choices", it), d = $("details", it), m = /Answer: ([A-D])/.exec(($(".ans", it) || {}).textContent || "");
+      if (!ol || !d || !m) return;
+      var key = "ABCD".indexOf(m[1]), done = false, say = D.createElement("p");
+      say.className = "pqsay"; say.setAttribute("role", "status");
+      var btns = $$("li", ol).map(function (li, j) {
+        var b = D.createElement("button"), tag = D.createElement("b"), txt = D.createElement("span");
+        b.type = "button"; tag.textContent = "ABCD"[j];
+        while (li.firstChild) txt.appendChild(li.firstChild);
+        b.appendChild(tag); b.appendChild(txt); li.appendChild(b);
+        b.addEventListener("click", function () {
+          if (done) return;
+          var ok = j === key; answered++; if (ok) right++; else { missed.push(k); b.classList.add("wrong"); }
+          lock(); d.open = true;
+          say.textContent = (ok ? "Correct. " : "Not quite. The answer is " + m[1] + ". ") + "Score: " + right + " of " + answered + ".";
+          finish();
+        });
+        return b;
+      });
+      function lock() { done = true; btns.forEach(function (x, j) { x.disabled = true; if (j === key) x.classList.add("right"); }); }
+      ol.classList.add("tap"); ol.parentNode.insertBefore(say, d);
+      d.addEventListener("toggle", function () { if (d.open && !done) { skipped.push(k); lock(); finish(); } });
+    });
+  })();
+
   /* ---------- FAQ height animation ---------- */
   if (!RM) $$(".faq details").forEach(function (d) {
     var s = $("summary", d), body = s.nextElementSibling; if (!body || !body.animate) return;

@@ -22,6 +22,18 @@ STYLE = """<style>
 .pq .stem p{margin:.4em 0}
 .pq ol.choices{list-style:upper-alpha;padding-left:1.6em;margin:.6em 0}
 .pq ol.choices li{margin:.3em 0}
+.pq ol.choices.tap{list-style:none;padding:0;display:grid;gap:8px}
+.pq ol.choices.tap li{margin:0}
+.pq ol.tap button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;cursor:pointer}
+.pq ol.tap button b{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line-2);font-size:.8rem}
+.pq ol.tap button:hover:not(:disabled){border-color:var(--ink)}
+.pq ol.tap button:disabled{cursor:default}
+.pq ol.tap button.right{border-color:var(--neutral);background:color-mix(in srgb,var(--neutral) 12%,transparent)}
+.pq ol.tap button.wrong{border-color:var(--alert);background:color-mix(in srgb,var(--alert) 10%,transparent)}
+.pq .pqsay{margin:.8em 0 0;font-weight:600}
+.pq .pqsay:empty,.pqresult:empty{display:none}
+.pqresult{margin:22px 0;font-size:1.1rem}
+.pqresult strong{display:block;font-size:1.35rem}
 .pq details{margin:.8em 0 0;background:#fff}
 .pq details .ans{font-weight:700;color:var(--teal)}
 .pq table{border-collapse:collapse;margin:.6em 0;font-size:.95rem}
