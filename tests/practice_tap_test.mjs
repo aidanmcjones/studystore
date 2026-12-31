@@ -64,6 +64,7 @@ ok(p.out().textContent === "You opened every explanation without answering.", "n
 // A fixed light background made every explanation unreadable in dark mode (near-white text on white).
 const style = rd("practice_build.py").match(/STYLE = """<style>([\s\S]*?)<\/style>/)[1];
 ok(!/#[0-9a-f]{3,8}\b/i.test(style.replace(/#\{/g, "")), "practice styles use theme colours only, so dark mode stays readable");
+ok(!/display:none/.test(style), "live regions stay rendered so screen readers announce them");
 const vars = new Set([...rd("assets/style.css").matchAll(/(--[\w-]+):/g)].map((m) => m[1]));
 for (const m of style.matchAll(/\.pq (?:details|th|ol)[^{]*\{([^}]*)\}/g)) for (const v of m[1].matchAll(/var\((--[\w-]+)\)/g)) ok(vars.has(v[1]), "defined colour " + v[1]);
 

@@ -130,6 +130,12 @@
     ev.preventDefault();
     lenis.scrollTo(t, { offset: -76, duration: 1.2 });
     history.pushState(null, "", u.hash);
+    // preventDefault also cancels the browser's own focus move, so the next Tab must start from the target
+    if (!t.matches("a[href],button,input,select,textarea,summary,[tabindex]")) {
+      t.setAttribute("tabindex", "-1");
+      t.addEventListener("blur", function () { t.removeAttribute("tabindex"); }, { once: true });
+    }
+    t.focus({ preventScroll: true });
   });
 
   /* ---------- scroll-driven state ---------- */

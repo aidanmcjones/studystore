@@ -31,8 +31,8 @@ STYLE = """<style>
 .pq ol.tap button.right{border-color:var(--neutral);background:color-mix(in srgb,var(--neutral) 12%,transparent)}
 .pq ol.tap button.wrong{border-color:var(--alert);background:color-mix(in srgb,var(--alert) 10%,transparent)}
 .pq .pqsay{margin:.8em 0 0;font-weight:600}
-.pq .pqsay:empty,.pqresult:empty{display:none}
 .pqresult{margin:22px 0;font-size:1.1rem}
+.pq .pqsay:empty,.pqresult:empty{margin:0}
 .pqresult strong{display:block;font-size:1.35rem}
 .pq details{margin:.8em 0 0}
 .pq details .ans{font-weight:700;color:var(--neutral)}
