@@ -11,8 +11,8 @@
 .opts button:hover:not(:disabled){border-color:var(--base)}
 .opts button.right{background:#dcf2e1;border-color:#2e7d46}
 .opts button.wrong{background:#fbe0dc;border-color:#b3261e}
-.tbtn.primary{background:var(--base);color:#fff;border-color:var(--base);font-weight:700}
-.tbtn.primary:hover{background:var(--base)}
+.tbtn.primary{background:var(--cta-bg);color:var(--cta-ink);border-color:var(--cta-bg);font-weight:700}
+.tbtn.primary:hover{background:var(--cta-hover);color:var(--cta-hover-ink);border-color:var(--cta-hover)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--neutral);outline-offset:2px}
 .qtext{font-size:1.25rem;font-family:Georgia,serif;margin:6px 0}
 .fb{min-height:1.5em;font-weight:600}
