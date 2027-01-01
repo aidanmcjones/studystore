@@ -493,13 +493,54 @@ def soon_list(site, root):
             f'<div class="soongrid">{"".join(cols)}</div></div>')
 
 
+def _aamc_key(p):
+    """Content-category order: 1A, 1B ... 9B, 10A, then CARS (the catalog itself is ordered by rank)."""
+    m = re.match(r"(\d+)(.*)", p["aamc"])
+    return (int(m.group(1)), m.group(2)) if m else (99, p["aamc"])
+
+
+def pack_finder(site, root):
+    """Short index above the pack cards: one fold-out per section, every pack in category order with its catalog price.
+    The card grid is over 20 phone screens long, so this is how a visitor reaches one topic. Sellable items only."""
+    groups = {}
+    for p in available(site):
+        groups.setdefault(p["section_name"], []).append(p)
+
+    def row(p, label, cls=""):
+        return (f'<li{cls}><a href="{root}products/{p["slug"]}.html" data-track="cta"><span>{label}</span>'
+                f'<b class="mono">{E(p["price"])}</b></a></li>')
+
+    folds, singles = [], []
+    for name, packs in groups.items():
+        packs = sorted(packs, key=_aamc_key)
+        if len(packs) == 1:
+            p = packs[0]
+            singles.append((p, f'{esc(p["title"])}'))
+            continue
+        rows = "".join(row(p, f'<i class="mono">{E(p["aamc"])}</i>{esc(p["title"])}') for p in packs)
+        b = section_bundle(site, packs[0]["slug"])
+        if b and b["status"] == "available":
+            rows += row(b, f'All {b["pack_count"]} {E(name)} packs', ' class="pf-all"')
+        low = min(packs, key=lambda p: p["price_usd"])
+        folds.append(f'<details><summary><span>{E(name)}</span><span class="mono">{len(packs)} packs from {E(low["price"])}</span></summary>'
+                     f'<ul>{rows}</ul></details>')
+    c = complete_bundle(site)
+    if c and c["status"] == "available":
+        singles.append((c, f'All {c["pack_count"]} packs, every section'))
+    if not folds:
+        return ""
+    single = "".join(row(p, label) for p, label in singles)
+    return (f'<nav class="packfinder" aria-label="Find a pack by topic"><p class="pf-h">Find your topic</p><div class="pf-folds">{"".join(folds)}</div>'
+            + (f'<ul class="pf-single">{single}</ul>' if single else "") + '</nav>')
+
+
 def pack_grid(site, root):
     a = available(site)
     cards = "".join(pack_card(p, root, main=(i == 0)) for i, p in enumerate(a))
     if not a:
         cards = '<p class="lead">The first packs are finishing accuracy review. Every pack below lists its planned topics.</p>'
     bundles = "".join(bundle_card(b, root) for b in site.get("bundles", []))
-    return (f'<div class="pgrid catalog">{cards}</div>'
+    return (pack_finder(site, root) + f'<div class="pgrid catalog">{cards}</div>'
             f'<div class="sechead" style="margin-top:56px"><p class="eyebrow mono">Bundles</p></div>'
             f'<div class="pgrid catalog">{bundles}</div>' + soon_list(site, root))
 
