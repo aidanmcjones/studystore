@@ -527,10 +527,11 @@ def pack_finder(site, root):
     c = complete_bundle(site)
     if c and c["status"] == "available":
         singles.append((c, f'All {c["pack_count"]} packs, every section'))
-    if not folds:
+    if not folds and not singles:
         return ""
+    fold = f'<div class="pf-folds">{"".join(folds)}</div>' if folds else ""
     single = "".join(row(p, label) for p, label in singles)
-    return (f'<nav class="packfinder" aria-label="Find a pack by topic"><p class="pf-h">Find your topic</p><div class="pf-folds">{"".join(folds)}</div>'
+    return (f'<nav class="packfinder" aria-label="Find a pack by topic"><p class="pf-h">Find your topic</p>{fold}'
             + (f'<ul class="pf-single">{single}</ul>' if single else "") + '</nav>')
 
 
