@@ -834,3 +834,25 @@ section.hero.offerhero{min-height:0;padding:clamp(28px,5vw,72px) 0 clamp(40px,6v
 html[data-binder-os=iphone] .bp-qr,html[data-binder-os=android] .bp-qr{display:none} /* on the phone itself the button already opens the web app */
 /* Reduced motion: binder.js never adds the video source (poster only) and pauses it if the setting changes; no button slide either. */
 @media (prefers-reduced-motion:reduce){.binderhero .bh-dl::before{transition:none}.binderhero .bh-dl:active{transform:none}}
+
+/* Pack finder: section fold-outs above the pack cards on the home page and /products/. */
+.packfinder{margin:0 0 40px}
+.pf-h{font:600 1.12rem/1.35 var(--f-body);margin:0 0 12px}
+.pf-folds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.packfinder details,.pf-single li{background:var(--surface);border:1px solid var(--line-2);border-radius:10px}
+.packfinder summary,.packfinder a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;color:var(--ink)}
+.packfinder summary{cursor:pointer;list-style:none;font-weight:600}
+.packfinder summary::-webkit-details-marker{display:none}
+.packfinder summary span:last-child{font-size:.78rem;font-weight:400;color:var(--muted);text-align:right}
+.packfinder summary span:last-child::after{content:"+";display:inline-block;width:1.4em;color:var(--ink);font-size:1rem}
+.packfinder details[open] summary span:last-child::after{content:"\2212"}
+.packfinder ul{list-style:none;margin:0;padding:0}
+.packfinder details li{border-top:1px solid var(--line)}
+.packfinder a{text-decoration:none;line-height:1.3}
+.packfinder a:hover span{text-decoration:underline}
+.packfinder details li:not(.pf-all) a>span{padding-left:2.3rem}
+.packfinder a i{font-style:normal;font-size:.78rem;color:var(--muted);display:inline-block;width:2.3rem;margin-left:-2.3rem}
+.packfinder a b{font-weight:600}
+.packfinder .pf-all{background:var(--surface-2);font-weight:600;border-radius:0 0 10px 10px}
+.packfinder .pf-single{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:860px){.pf-folds,.packfinder .pf-single{grid-template-columns:1fr}}
